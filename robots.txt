@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bluefruit.psyverse.fun/sitemap.xml

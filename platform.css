@@ -309,14 +309,21 @@ body {
   padding: 30px max(24px, 4.5vw);
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px 24px;
   margin-top: 30px;
   color: var(--muted);
   font-size: 12px;
 }
+.platform-footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: flex-end;
+}
 .platform-footer a {
   color: var(--muted);
-  margin-left: 20px;
 }
 .continue-row {
   display: flex;
@@ -927,8 +934,9 @@ body {
     flex-direction: column;
     margin-top: 15px;
   }
-  .platform-footer a {
-    margin: 0 18px 0 0;
+  .platform-footer > div {
+    justify-content: flex-start;
+    gap: 10px 18px;
   }
   .continue-row {
     padding: 15px;
