@@ -1,0 +1,8 @@
+projects/
+node_modules/
+tests/
+*.py
+output/BF_KEPU_*.mp4
+output/OpenMontage_*.mp4
+output/BF_SCIFI_*.mp4
+output/BF_MOFA_*.mp4
