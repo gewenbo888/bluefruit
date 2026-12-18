@@ -37,6 +37,7 @@ function buildDiscovery(dir) {
 <html lang="${en ? "en" : "zh-CN"}" data-public-lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101722">
+${url === "/" ? '<meta name="google-site-verification" content="SSxpPurb9jhfIqW2qDmO52xnBhs123nulRIQwJ20tCY">\n<meta name="msvalidate.01" content="7D265CF795432811432AF643BE2D4EF5">' : ""}
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
 ${metadata(lang, info)}
 <link rel="stylesheet" href="/platform.css">
