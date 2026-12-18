@@ -269,6 +269,14 @@ function returnStatus(message) {
   if (el) el.textContent=message;
   else notify(message);
 }
+function originalProjectLink() {
+  if (!activeBridge() || !bridge.recoverable) return "";
+  const url=new URL("/start.html",bridge.origin);
+  url.searchParams.set("project",project.sourceProjectId);
+  url.searchParams.set("step","2");
+  url.searchParams.set("lang",lang);
+  return `<a class="button" target="_blank" rel="noopener noreferrer" id="open-original" href="${esc(url.href)}">${tr("打开原交付项目 ↗","Open original project ↗")}</a>`;
+}
 function outputPanel() {
   const last = project.outputs
     .filter((o) => !o.archived && o.assetId && /\.(mp4|webm)$/i.test(o.name))
@@ -280,7 +288,7 @@ function outputPanel() {
           .reduce((n, s) => n + s.duration, 0)
           .toFixed(
             1,
-          )}</strong> ${tr("秒", "seconds")} · ${project.ratio}</p>${last ? `<p class="wizard-help">${tr("最近保存的成片：", "Latest saved video: ")}${esc(last.name)}</p>` : ""}<div class="wizard-result">${last ? `<div data-result="${last.assetId}"></div>` : `<div class="cloud-status">${tr("画面就绪后，点击下方按钮录制成片。", "Once your visuals are ready, record the film below.")}</div>`}</div>${activeBridge() && bridge.paired ? `<p id="return-status" class="wizard-help" role="status">${tr("录制完成后，成片与 SRT 字幕会自动回传到 AI for Money 原项目。请保持原页面打开。","Video and SRT will return automatically after recording. Keep the original AI for Money page open.")}</p>`:""}<div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止录制", "Stop recording")}</button></div><div class="wizard-actions"><button class="button primary" data-action="render">${icon("play")}${tr(last ? "重新录制视频" : "录制并导出视频", last ? "Record a new version" : "Record & export video")}</button>${last ? `<button class="button" data-action="download-video" data-id="${last.id}">${tr("下载视频", "Download video")}</button>` : ""}${last && activeBridge() ? `<button class="button" data-action="return-result">${bridge.paired ? tr("重新回传成片和字幕","Resend video and SRT") : tr("交回 AI for Money", "Return to AI for Money")}${icon("arrow")}</button>` : ""}<button class="button" data-action="srt">${tr("下载字幕", "Download captions")}</button><button class="button" data-action="backup">${tr("备份完整项目", "Back up project")}</button></div><p class="wizard-help">${tr("按实际时长录制，请保持本页在前台。最长 180 秒。", "Records in real time. Keep this page in the foreground. Maximum 180 seconds.")}</p><div class="wizard-actions"><button class="text-button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button>${last ? `<button class="text-button" data-action="submit">${tr("投稿到蓝果", "Submit to BlueFruit")}</button>` : ""}</div>`
+          )}</strong> ${tr("秒", "seconds")} · ${project.ratio}</p>${last ? `<p class="wizard-help">${tr("最近保存的成片：", "Latest saved video: ")}${esc(last.name)}</p>` : ""}<div class="wizard-result">${last ? `<div data-result="${last.assetId}"></div>` : `<div class="cloud-status">${tr("画面就绪后，点击下方按钮录制成片。", "Once your visuals are ready, record the film below.")}</div>`}</div>${activeBridge() && bridge.paired ? `<p id="return-status" class="wizard-help" role="status">${tr("录制时请保持蓝果在前台。完成后，成片与 SRT 字幕将回传到 AI for Money 原项目。","Keep BlueFruit in the foreground while recording. Your video and SRT will return to AI for Money.")}</p>${last ? originalProjectLink() : ""}`:""}<div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止录制", "Stop recording")}</button></div><div class="wizard-actions"><button class="button primary" data-action="render">${icon("play")}${tr(last ? "重新录制视频" : "录制并导出视频", last ? "Record a new version" : "Record & export video")}</button>${last ? `<button class="button" data-action="download-video" data-id="${last.id}">${tr("下载视频", "Download video")}</button>` : ""}${last && activeBridge() ? `<button class="button" data-action="return-result">${bridge.paired ? tr("重新回传成片和字幕","Resend video and SRT") : tr("交回 AI for Money", "Return to AI for Money")}${icon("arrow")}</button>` : ""}<button class="button" data-action="srt">${tr("下载字幕", "Download captions")}</button><button class="button" data-action="backup">${tr("备份完整项目", "Back up project")}</button></div><p class="wizard-help">${tr("按实际时长录制，请保持本页在前台。最长 180 秒。", "Records in real time. Keep this page in the foreground. Maximum 180 seconds.")}</p><div class="wizard-actions"><button class="text-button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button>${last ? `<button class="text-button" data-action="submit">${tr("投稿到蓝果", "Submit to BlueFruit")}</button>` : ""}</div>`
       : `<div class="wizard-plan"><h2>${tr("验收标准", "Acceptance criteria")}</h2>${project.checks
           .filter((c) => !c.archived)
           .map(
@@ -751,6 +759,7 @@ async function exportFilm() {
     project.outputs.push({
       id: uid(),
       captions: srt(snapshot),
+      returnPair: Boolean(activeBridge() && bridge.paired && bridge.recoverable),
       name,
       assetId: a.id,
       url: "",
@@ -929,7 +938,24 @@ function handoff() {
     if (!ready) window.removeEventListener("message", listener);
   }, 45000);
 }
+function waitingMessage() {
+  return tr("已保存在蓝果。用同一浏览器打开 AI for Money 原项目即可自动接收成片与字幕。","Saved in BlueFruit. Reopen the original AI for Money project in this browser to receive both files.");
+}
+window.addEventListener("storage",e=>{
+  if (!activeBridge() || !bridge.recoverable || e.key!=="blue:receipt:"+project.sourceProjectId ||
+      e.newValue!==project.outputs.at(-1)?.id) return;
+  clearTimeout(pendingReturn?.timer);
+  pendingReturn=null;
+  returnStatus(tr("成片与 SRT 字幕已回传，可返回 AI for Money 验收。","Video and SRT saved. Return to AI for Money to review."));
+});
 async function returnResult() {
+  if (activeBridge() && bridge.recoverable) {
+    try { localStorage.setItem("blue:render:"+project.sourceProjectId,uid()); } catch {}
+    if (!window.opener || window.opener.closed || !bridge.nonce) {
+      returnStatus(waitingMessage());
+      return;
+    }
+  }
   if (!activeBridge() || !window.opener || window.opener.closed) {
     returnStatus(
       tr(
@@ -951,7 +977,7 @@ async function returnResult() {
   clearTimeout(pendingReturn?.timer);
   pendingReturn={id:o.id,timer:setTimeout(()=>{
     pendingReturn=null;
-    if (activeBridge()) returnStatus(tr("尚未收到保存确认。请检查原页面后重试，或下载成片与字幕。","No confirmation yet. Check the original page and retry, or download both files."));
+    if (activeBridge()) returnStatus(bridge.recoverable ? waitingMessage() : tr("尚未收到保存确认。请检查原页面后重试，或下载成片与字幕。","No confirmation yet. Check the original page and retry, or download both files."));
   },20000)};
   window.opener.postMessage(
     {
@@ -1331,13 +1357,15 @@ async function init() {
   }
   if (project) {
     try {
+      const recoverable=blue && project.sourceProjectId && !!localStorage.getItem("blue:pair:"+project.id);
       const saved = JSON.parse(
         sessionStorage.getItem("bluefruit-handoff-" + project.id) || "null",
       );
-      if (saved && window.opener)
+      if (recoverable || (saved && window.opener))
         bridge = {
-          nonce: saved.nonce,
-          paired: saved.paired===true,
+          nonce: saved?.nonce,
+          recoverable,
+          paired: Boolean(recoverable || saved?.paired),
           projectId: project.id,
           origin:
             location.hostname === "127.0.0.1"
@@ -1424,6 +1452,12 @@ async function init() {
       project.scope = String(b.scope || "").slice(0, 10000);
       project.sourceProjectId = String(b.sourceProjectId || "").slice(0, 100);
       bridge = { nonce, origin: allowed, paired:b.autoReturnPair===true, projectId:project.id };
+      if (bridge.paired && typeof b.recoveryKey==="string" && b.recoveryKey.length===36) {
+        try {
+          localStorage.setItem("blue:pair:"+project.id,b.recoveryKey);
+          bridge.recoverable=true;
+        } catch {}
+      }
       sessionStorage.setItem(
         "bluefruit-handoff-" + project.id,
         JSON.stringify({ nonce, paired:bridge.paired }),
@@ -1454,7 +1488,7 @@ async function init() {
         route();
         render();
         window.opener.postMessage(
-          { type: "BLUEFRUIT_BRIEF_SAVED", nonce },
+          { type: "BLUEFRUIT_BRIEF_SAVED", nonce, recoverable:!!bridge.recoverable },
           allowed,
         );
       } catch (err) {

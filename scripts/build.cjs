@@ -29,6 +29,8 @@ const files = [
   "workspace-container.js",
   "workspace.css",
   "creator.js",
+  "film-return.html",
+  "film-return.js",
   "platform.css",
   "platform-common.js",
   "platform-cloud.js",
