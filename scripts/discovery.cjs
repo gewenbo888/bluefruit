@@ -100,6 +100,7 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
     guide.push("");
   }
   write("llms.txt", guide.join("\n"));
+  write("sitemap.txt", pages.map(({ url }) => site + url).join("\n") + "\n");
   const entries = pages.map(({ url, info }) => {
     const v = info.schema;
     const video = v["@type"] === "VideoObject" ? `

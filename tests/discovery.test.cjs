@@ -15,6 +15,7 @@ const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 
 test("sitemap contains only public canonical pages, with bilingual alternates", () => {
   assert.equal(new Set(urls).size, 22);
+  assert.equal(read("sitemap.txt"), urls.join("\n") + "\n");
   const titles = new Set();
   for (const url of urls) {
     assert.ok(url.startsWith(site + "/"));
