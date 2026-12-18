@@ -1,7 +1,7 @@
 const fs = require("node:fs"),
   path = require("node:path");
 const files = [
-  "index.html",
+  "discovery.mjs",
   "works.html",
   "platform-works.js",
   "studio.html",
@@ -39,7 +39,6 @@ const files = [
   "platform-account-page.js",
   "platform-review.js",
   "robots.txt",
-  "sitemap.xml",
 ];
 fs.rmSync("public", { recursive: true, force: true });
 fs.mkdirSync("public");
@@ -52,3 +51,4 @@ for (const d of ["assets", "output"])
       if (!/^BF_XUANHUAN_EP0[1-6]_DISPATCH\.mp4$/.test(f) && /\.(jpg|jpeg|png|webp|svg|mp3|mp4)$/i.test(f))
         fs.copyFileSync(path.join(d, f), path.join("public", d, f));
   }
+require("./discovery.cjs")("public");

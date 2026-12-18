@@ -1,3 +1,4 @@
+import { route, episodePath } from "./discovery.mjs";
 import {
   esc,
   tr,
@@ -31,13 +32,14 @@ async function load() {
     catalog = await r.json();
     render();
   } catch {
+    if (document.querySelector("#screenings")) return;
     document.querySelector("#page").innerHTML =
       header() +
       `<main id="main" class="platform-section"><h1>${tr("作品资料暂时无法加载", "Could not load the catalogue")}</h1><p>${tr("请刷新重试，或打开原有播放器。", "Reload to try again, or open the original player.")}</p><a class="button" href="${link("/production.html#cinema")}">${tr("打开播放器", "Open player")}</a></main>`;
   }
 }
 function episodeLink(n = 1) {
-  return link("/watch.html?episode=" + n + "&play=1");
+  return route(lang, episodePath(n)) + "?play=1";
 }
 function render() {
   const saved = readLibrary(),
@@ -57,10 +59,6 @@ function render() {
       catalog.stories.find((s) => s.id === "story-5"),
       catalog.stories.find((s) => s.id === "story-8"),
     ].filter(Boolean);
-  document.title = tr(
-    "蓝果短剧 · 看见另一个世界",
-    "BlueFruit · See another world",
-  );
   document.querySelector("#page").innerHTML =
     header() +
     `<main id="main"><section class="screening-hero">
@@ -76,7 +74,7 @@ function render() {
       </div>
       <span class="art-note">${tr("概念视觉", "Concept artwork")}</span>
     </section>
-    <section class="platform-section" id="screenings"><div class="section-heading"><div><h2>${tr("选集", "Episodes")}</h2><p>${finished ? tr("全季已看完", "Season complete") : tr("中文旁白 · 每集约 1 分钟", "Chinese narration · About 1 min each")}</p></div><div class="actions"><button class="button" id="save-series" aria-pressed="${!!saved.following}">${icon(saved.following ? "check" : "bookmark")}${tr(saved.following ? "已加入追剧" : "加入追剧", saved.following ? "Following" : "Follow series")}</button><a class="button" href="#watchlist">${tr("我的看单", "My watchlist")}</a></div></div><div class="episode-rail">${catalog.episodes.map((e) => `<a class="episode-tile" href="${episodeLink(e.n)}"><div class="episode-frame"><img src="/assets/story-xh.jpg" width="1000" height="560" alt="" loading="lazy"><span class="play-hint">${icon("play")}</span></div><div class="episode-title"><b>${String(e.n).padStart(2, "0")}</b><span>${esc(e.title.replace(lang === "en" ? /^Episode\s*\d+\s*·\s*/ : /^第\s*\d+\s*集\s*·\s*/, ""))}</span></div><p class="episode-duration">${e.duration}${tr(" 秒", " seconds")} · ${esc(e.resolution)}</p></a>`).join("")}</div><p class="small muted" style="margin-top:15px">${tr("样片展示分镜、文字与旁白流程；故事设定与可播放内容分别展示。", "These samples demonstrate storyboards, text and narration. Story concepts are listed separately from playable work.")}</p></section><section class="platform-section" id="stories"><div class="section-heading"><div><h2>${tr("从一个故事开始", "Every world starts with a story")}</h2><p>${tr("选择一个故事，直接改写分镜。", "Choose a concept to edit its storyboard.")}</p></div><a class="text-button" href="${link("/create.html")}">${tr("打开创作台", "Open studio")} ${icon("arrow")}</a></div><div class="concept-rail">${featured.map((s) => `<a class="concept-tile" href="${link("/create.html?story=" + s.id)}"><img src="/assets/${artwork[s.g]}" alt="" width="1000" height="560" loading="lazy"><h3>${esc(s.t)}</h3><p>${esc(s.h)}</p><p>${tr("编辑 3 个镜头 →", "Edit 3 shots →")}</p></a>`).join("")}</div><div class="concept-filters" role="group" aria-label="${tr("故事类型", "Story genre")}">${Object.entries(
+    <section class="platform-section" id="screenings"><div class="section-heading"><div><h2>${tr("选集", "Episodes")}</h2><p>${finished ? tr("全季已看完", "Season complete") : tr("中文旁白 · 每集约 1 分钟", "Chinese narration · About 1 min each")}</p></div><div class="actions"><button class="button" id="save-series" aria-pressed="${!!saved.following}">${icon(saved.following ? "check" : "bookmark")}${tr(saved.following ? "已加入追剧" : "加入追剧", saved.following ? "Following" : "Follow series")}</button><a class="button" href="#watchlist">${tr("我的看单", "My watchlist")}</a></div></div><div class="episode-rail">${catalog.episodes.map((e) => `<a class="episode-tile" href="${episodeLink(e.n)}"><div class="episode-frame"><img src="/assets/story-xh.jpg" width="1000" height="560" alt="" loading="lazy"><span class="play-hint">${icon("play")}</span></div><div class="episode-title"><b>${String(e.n).padStart(2, "0")}</b><span>${esc(e.title.replace(lang === "en" ? /^Episode\s*\d+\s*·\s*/ : /^第\s*\d+\s*集\s*·\s*/, ""))}</span></div><p class="episode-duration">${e.duration}${tr(" 秒", " seconds")} · ${esc(e.resolution)}</p></a>`).join("")}</div><p class="small muted" style="margin-top:15px">${tr("样片展示分镜、文字与旁白流程；故事设定与可播放内容分别展示。", "These samples demonstrate storyboards, text and narration. Story concepts are listed separately from playable work.")}</p></section><section class="platform-section" id="stories"><div class="section-heading"><div><h2>${tr("从一个故事开始", "Every world starts with a story")}</h2><p>${tr("选择一个故事，直接改写分镜。", "Choose a concept to edit its storyboard.")} <a href="${route(lang, "/stories.html")}">${tr("浏览故事库与分镜模板", "Browse stories and templates")} →</a></p></div><a class="text-button" href="${link("/create.html")}">${tr("打开创作台", "Open studio")} ${icon("arrow")}</a></div><div class="concept-rail">${featured.map((s) => `<a class="concept-tile" href="${link("/create.html?story=" + s.id)}"><img src="/assets/${artwork[s.g]}" alt="" width="1000" height="560" loading="lazy"><h3>${esc(s.t)}</h3><p>${esc(s.h)}</p><p>${tr("编辑 3 个镜头 →", "Edit 3 shots →")}</p></a>`).join("")}</div><div class="concept-filters" role="group" aria-label="${tr("故事类型", "Story genre")}">${Object.entries(
       { all: [tr("全部设定", "All concepts")], ...genres },
     )
       .map(
@@ -144,5 +142,16 @@ async function loadCommunity() {
 window.addEventListener("pageshow", e => {
   if (e.persisted && catalog) render();
 });
-window.addEventListener("platform-language", load);
-load();
+function openHome() {
+  const page = route(lang);
+  if (document.documentElement.dataset.publicLang && location.pathname !== page) {
+    const url = new URL(location.href);
+    url.pathname = page;
+    url.searchParams.delete("lang");
+    location.replace(url);
+    return;
+  }
+  load();
+}
+window.addEventListener("platform-language", openHome);
+openHome();

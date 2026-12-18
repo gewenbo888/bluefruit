@@ -1,13 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bluefruit.psyverse.fun/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/watch.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/production.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/create.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/works.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/studio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/projects.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/start.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/review.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://bluefruit.psyverse.fun/account.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://bluefruit.psyverse.fun/</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/episodes/1.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-1.jpg</video:thumbnail_loc>
+    <video:title>万劫不灭道 · 第 01 集 · 引仙令碎裂</video:title><video:description>天道逆转，凡躯成圣！引仙令碎裂，万道九天雷劫撕裂了青云宗的山门！免费观看《万劫不灭道》第1集，50秒分镜样片，含中文旁白、字幕和文稿。</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-1.mp4</video:content_loc><video:duration>50</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/episodes/2.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-2.jpg</video:thumbnail_loc>
+    <video:title>万劫不灭道 · 第 02 集 · 剑渊重瞳</video:title><video:description>上古结界笼罩万丈剑渊，九幽冥雀喋血坠落！三大魔教长老布下灭神诛仙大阵，欲将少年彻底炼化为血丹！免费观看《万劫不灭道》第2集，60秒分镜样片，含中文旁白、字幕和文稿。</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-2.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/episodes/3.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-3.jpg</video:thumbnail_loc>
+    <video:title>万劫不灭道 · 第 03 集 · 仙盟合围与太古神魔觉醒</video:title><video:description>九大仙门至尊老祖携九大镇派圣器同时降临，方圆万里虚空尽数化为狂暴雷狱，誓要将觉醒太古重瞳的少年神魂俱灭！免费观看《万劫不灭道》第3集，60秒分镜样片，含中文旁白、字幕和文稿。</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-3.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/episodes/4.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-4.jpg</video:thumbnail_loc>
+    <video:title>万劫不灭道 · 第 04 集 · 混沌青莲现世与一剑碎仙门</video:title><video:description>少年丹田之中，三十六品混沌青莲凌空破体而出！无穷无尽的鸿蒙道韵瞬间照亮三千大世界，令九天真仙尽皆骇然失色！免费观看《万劫不灭道》第4集，60秒分镜样片，含中文旁白、字幕和文稿。</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-4.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/episodes/5.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-5.jpg</video:thumbnail_loc>
+    <video:title>万劫不灭道 · 第 05 集 · 一剑荡灭因果与万界独尊</video:title><video:description>沉睡千万年的太古魔皇神念自无尽虚空降临！一缕魔威便压碎亿万星辰，整个宇宙的大道法则发出不堪重负的哀鸣！免费观看《万劫不灭道》第5集，60秒分镜样片，含中文旁白、字幕和文稿。</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-5.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/episodes/6.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-6.jpg</video:thumbnail_loc>
+    <video:title>万劫不灭道 · 第 06 集 · 终局决战与执掌诸天 (大结局)</video:title><video:description>九天之外，魔皇真身遮天蔽日！亿万道黑暗神雷轰穿界壁，整座大千世界在这一瞬间濒临彻底坍塌解体！免费观看《万劫不灭道》第6集，60秒分镜样片，含中文旁白、字幕和文稿。</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-6.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/stories.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/stories/story-1.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/stories/story-5.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/stories/story-8.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/en.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/episodes/1.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-1.jpg</video:thumbnail_loc>
+    <video:title>The Undying Path · Episode 01 · The Summoning Token Shatters</video:title><video:description>The heavens reverse their course. The summoning token shatters, and countless bolts of lightning tear through the gates of Qingyun Sect. Free 50s storyboard with Chinese narration and English transcript.</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-1.mp4</video:content_loc><video:duration>50</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/episodes/2.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-2.jpg</video:thumbnail_loc>
+    <video:title>The Undying Path · Episode 02 · Twin Pupils in the Sword Abyss</video:title><video:description>An ancient barrier covers the Sword Abyss. Three demonic elders summon a formation to consume the boy and turn him into a blood elixir. Free 60s storyboard with Chinese narration and English transcript.</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-2.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/episodes/3.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-3.jpg</video:thumbnail_loc>
+    <video:title>The Undying Path · Episode 03 · The Alliance and the Awakening</video:title><video:description>The nine immortal ancestors arrive with their sects' sacred weapons, turning the sky into a prison of lightning. They intend to destroy the awakened boy. Free 60s storyboard with Chinese narration and English transcript.</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-3.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/episodes/4.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-4.jpg</video:thumbnail_loc>
+    <video:title>The Undying Path · Episode 04 · The Chaos Lotus and the Shattered Gate</video:title><video:description>A thirty-six-petalled chaos lotus emerges from within the boy. Its radiance reaches across countless worlds, alarming the immortals. Free 60s storyboard with Chinese narration and English transcript.</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-4.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/episodes/5.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-5.jpg</video:thumbnail_loc>
+    <video:title>The Undying Path · Episode 05 · A Sword Beyond Cause and Effect</video:title><video:description>The will of an ancient demon emperor descends through the void. A trace of its power crushes stars and strains the laws of the universe. Free 60s storyboard with Chinese narration and English transcript.</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-5.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/episodes/6.html</loc>
+    <video:video><video:thumbnail_loc>https://bluefruit.psyverse.fun/assets/season-1-6.jpg</video:thumbnail_loc>
+    <video:title>The Undying Path · Episode 06 · The Final Battle · Season Finale</video:title><video:description>The demon emperor's true form blots out the sky. Dark lightning breaks through the world boundary, and the realm begins to collapse. Free 60s storyboard with Chinese narration and English transcript.</video:description>
+    <video:content_loc>https://bluefruit.psyverse.fun/assets/season-1-6.mp4</video:content_loc><video:duration>60</video:duration>
+    <video:publication_date>2026-12-18T08:32:54+08:00</video:publication_date></video:video></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/stories.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/stories/story-1.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/stories/story-5.html</loc></url>
+  <url><loc>https://bluefruit.psyverse.fun/en/stories/story-8.html</loc></url>
 </urlset>

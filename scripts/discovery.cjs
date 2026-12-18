@@ -1,0 +1,122 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { site, series, brand, art, escapeText: esc, route, episodePath, episodeInfo, metadata } = require("../discovery.mjs");
+
+function buildDiscovery(dir) {
+  const pages = [];
+  const guide = ["# 蓝果短剧 BlueFruit", "",
+    "> 《万劫不灭道》第一季提供六集免费中文分镜样片。故事库中的其他作品是创作设定，并非可播放剧集。追剧和草稿默认保存在当前浏览器。", ""];
+  function write(file, body) {
+    const dest = path.join(dir, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, body);
+  }
+  for (const lang of ["zh", "en"]) {
+    const en = lang === "en";
+    const t = (zh, english) => en ? english : zh;
+    const { episodes, stories } = require(en ? "../catalog-en.json" : "../catalog.json");
+    const href = p => route(lang, p);
+    const home = href("/");
+    const library = href("/stories.html");
+    const templatePath = s => `/stories/${s.id}.html`;
+    const templates = stories.filter(s => s.shots?.length);
+    const create = s => `/create.html?lang=${lang}&amp;story=${s.id}`;
+    const libraryName = t("短剧故事库", "Story library");
+    const name = series(lang);
+    const summary = t("蓝果短剧提供原创玄幻短剧《万劫不灭道》全六集免费分镜样片，含中文旁白和完整文稿。浏览十二个故事设定，选用三套可编辑的竖屏分镜模板。",
+      "Watch all six free storyboard episodes of The Undying Path with Chinese narration and English transcripts. Explore 12 story concepts and three editable vertical storyboards.");
+    guide.push(`## ${brand(lang)} · ${name}`, "", `- [${brand(lang)}](${site + home}): ${summary}`);
+    function page(info, body, script = "") {
+      const url = href(info.path);
+      pages.push({ url, info });
+      const alternate = route(en ? "zh" : "en", info.path);
+      const header = `<header class="platform-header"><a class="platform-brand" href="${home}">BLUEFRUIT <span>蓝果短剧</span></a>
+        <nav><a href="${home}">${t("看短剧", "Watch")}</a><a href="${library}">${libraryName}</a></nav>
+        <div class="header-actions"><a class="button" href="${alternate}" hreflang="${en ? "zh-CN" : "en"}">${t("EN","中文")}</a></div></header>`;
+      write(url === "/" ? "index.html" : url, `<!doctype html>
+<html lang="${en ? "en" : "zh-CN"}" data-public-lang="${lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+${metadata(lang, info)}
+<link rel="stylesheet" href="/platform.css">
+${script ? `<link rel="preload" as="fetch" href="/${en ? "catalog-en" : "catalog"}.json" crossorigin="anonymous">` : ""}
+${script ? `<script type="module" src="/${script}"></script>` : ""}
+<script defer src="https://dashboard.psyverse.fun/tracker.js"></script></head>
+<body class="blue"><div id="page">${header}<main id="main">${body}</main></div></body></html>\n`);
+    }
+    const episodeLinks = episodes.map(e =>
+      `<a class="continue-row" href="${href(episodePath(e.n))}">${esc(e.title)} <small>${e.duration}${t(" 秒", "s")}</small></a>`).join("\n");
+    const items = entries => entries.map(([text, url], i) =>
+      ({ "@type": "ListItem", position: i+1, name: text, url: site + url }));
+    page({ path: "/", title: t("蓝果短剧｜万劫不灭道全集免费观看与短剧分镜创作", "BlueFruit | The Undying Path and editable storyboards"),
+      description: summary, schema: { "@graph": [
+        { "@type": "WebSite", "@id": site + "/#website", name: "蓝果短剧", alternateName: "BlueFruit", url: site + "/", inLanguage: ["zh-CN", "en"] },
+        { "@type": "CollectionPage", name, url: site + home, description: summary,
+          isPartOf: { "@id": site + "/#website" }, mainEntity: { "@type": "ItemList",
+            itemListElement: items(episodes.map(e => [e.title, href(episodePath(e.n))])) } },
+      ] } },
+      `<section class="screening-hero"><img src="${art}" alt="" fetchpriority="high"><div><h1>${name}</h1><p>${summary}</p>
+      <a class="button primary" href="${href(episodePath(1))}">${t("免费看第 1 集","Watch episode 1")}</a></div></section>
+      <section class="platform-section"><h2>${t("选集","Episodes")}</h2>${episodeLinks}</section>
+      <section class="platform-section" id="stories"><h2><a href="${library}">${libraryName}</a></h2>
+      ${templates.map(s => `<a class="continue-row" href="${href(templatePath(s))}">${esc(s.t)} · ${esc(s.h)}</a>`).join("")}</section>`, "platform-home.js");
+
+    for (const e of episodes) {
+      const info = episodeInfo(lang, e);
+      guide.push(`- [${e.title}](${site + href(info.path)}): ${info.description}`);
+      page(info, `<article class="watch-main"><div class="watch-layout"><section>
+        <div class="watch-stage"><video controls playsinline preload="none" poster="${info.image}" src="/${esc(e.src)}" aria-label="${esc(e.title)}"></video></div>
+        <h1>${esc(info.schema.name)}</h1><p>${e.duration}${t(" 秒 · 免费中文分镜样片", "s · Free storyboard · Chinese audio")}</p>
+        <h2>${t("本集文稿", "Episode transcript")}</h2><div class="watch-notes"><p>${esc(e.transcript)}</p></div></section>
+        <aside><h2>${t("选集","Episodes")}</h2>${episodeLinks}</aside></div></article>`, "platform-watch.js");
+    }
+    const intro = t("十二个原创故事设定，涵盖玄幻、科幻、怪谈与无限流。《镇魂碑》《记忆出租屋》《晚自习十条》附可编辑的三镜头分镜。这里的故事尚未成片。",
+      "Explore 12 original story concepts, from fantasy to science fiction. Three include editable shot lists. These concepts are not finished films.");
+    guide.push("", `- [${libraryName}](${site + library}): ${intro}`);
+    page({ path: "/stories.html", title: libraryName + " | " + brand(lang), description: intro,
+      schema: { "@type": "CollectionPage", name: libraryName, url: site + library, description: intro,
+        mainEntity: { "@type": "ItemList", itemListElement: items(stories.map(s => [s.t, s.shots ? href(templatePath(s)) : library + "#" + s.id])) } } },
+      `<section class="reading"><h1>${libraryName}</h1><p>${intro}</p>
+      ${stories.map(s => `<article id="${s.id}"><h2>${esc(s.t)}</h2><p>${esc(s.syn)}</p>
+        <a class="text-button" href="${s.shots ? href(templatePath(s)) : create(s)}">${s.shots ? t("查看分镜", "View storyboard") : t("从这个设定开始创作", "Use this concept")} →</a></article>`).join("")}</section>`);
+    for (const s of templates) {
+      const title = s.t + t(" · 竖屏短剧分镜模板", " · Vertical storyboard");
+      const description = s.h + t(" 查看三个镜头的画面描述、字幕和时长，直接改写为自己的 10 秒竖屏短片。", " Edit the visuals, captions and timing of a ten-second, three-shot vertical storyboard.");
+      const url = site + href(templatePath(s));
+      guide.push(`- [${title}](${url}): ${description}`);
+      page({ path: templatePath(s), title: title + " | " + brand(lang), description,
+        image: `/assets/story-${s.g}.jpg`, schema: { "@type": "CreativeWork", name: title,
+          description, url, inLanguage: en ? "en" : "zh-CN", isAccessibleForFree: true,
+          text: s.shots.map(x => x.description + " " + x.narration).join("\n") } },
+        `<article class="reading"><a class="watch-back" href="${library}">← ${libraryName}</a>
+        <h1>${esc(title)}</h1><p>${esc(s.syn)}</p>
+        <a class="button primary" href="${create(s)}">${t("编辑这套分镜","Edit storyboard")}</a>
+        ${s.shots.map((x,i) => `<section><small>0${i+1}　/　${x.duration}${t(" 秒","s")}</small>
+        <h2>${esc(x.title)}</h2><p>${esc(x.description)}</p><blockquote>${esc(x.narration)}</blockquote></section>`).join("")}
+        <p>${t("竖屏 9:16，共 10 秒。模板包含文字分镜，制作成片时需自行添加画面。","Vertical 9:16, 10 seconds. Add your own visuals to turn this shot list into a film.")}</p></article>`);
+    }
+    guide.push("");
+  }
+  write("llms.txt", guide.join("\n"));
+  const entries = pages.map(({ url, info }) => {
+    const v = info.schema;
+    const video = v["@type"] === "VideoObject" ? `
+    <video:video><video:thumbnail_loc>${v.thumbnailUrl}</video:thumbnail_loc>
+    <video:title>${esc(v.name)}</video:title><video:description>${esc(v.description)}</video:description>
+    <video:content_loc>${v.contentUrl}</video:content_loc><video:duration>${Number(v.duration.slice(2,-1))}</video:duration>
+    <video:publication_date>${v.uploadDate}</video:publication_date></video:video>` : "";
+    return `  <url><loc>${site + url}</loc>${video}</url>`;
+  });
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+${entries.join("\n")}
+</urlset>\n`);
+}
+// Keep the tracked entry files useful to readers of the source tree.
+if (require.main === module) {
+  buildDiscovery("public");
+  for (const file of ["index.html", "sitemap.xml"])
+    fs.copyFileSync(path.join("public", file), file);
+}
+module.exports = buildDiscovery;

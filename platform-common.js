@@ -11,12 +11,14 @@ try {
   preference = localStorage.getItem("psy-site-language") || "zh";
 } catch {}
 export let lang =
-  new URLSearchParams(location.search).get("lang") || preference;
+  new URLSearchParams(location.search).get("lang") || document.documentElement.dataset.publicLang || preference;
 if (!["zh", "en"].includes(lang)) lang = "zh";
 export const tr = (zh, en) => (lang === "en" ? en : zh);
 export const link = (path) => {
   const u = new URL(path, location.origin);
-  u.searchParams.set("lang", lang);
+  if (u.pathname === "/" && document.body.classList.contains("blue")) {
+    if (lang === "en") u.pathname = "/en.html";
+  } else u.searchParams.set("lang", lang);
   return u.pathname + u.search + u.hash;
 };
 export const icon = (name = "arrow") =>

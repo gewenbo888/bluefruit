@@ -1,3 +1,4 @@
+import { updateEpisode } from "./discovery.mjs";
 import {
   esc,
   tr,
@@ -8,13 +9,14 @@ import {
   readLibrary,
   writeLibrary,
 } from "./platform-common.js";
-const filmDemo = new URLSearchParams(location.search).get("film") === "demo";
+const publicEpisode = location.pathname.match(/\/episodes\/(\d+)\.html$/)?.[1];
+const filmDemo = !publicEpisode && new URLSearchParams(location.search).get("film") === "demo";
 let catalog,
   episode = Math.max(
     1,
     Math.min(
       6,
-      Math.trunc(Number(new URLSearchParams(location.search).get("episode"))) || 1,
+      Math.trunc(Number(publicEpisode || new URLSearchParams(location.search).get("episode"))) || 1,
     ),
   ),
   player,
@@ -59,6 +61,7 @@ async function load() {
       };
     render(new URLSearchParams(location.search).get("play") === "1");
   } catch {
+    if (document.querySelector(".watch-stage video")) return;
     document.querySelector("#page").innerHTML =
       header() +
       `<main id="main" class="platform-section"><h1>${tr("播放器资料无法加载", "Could not load player details")}</h1><a class="button" href="${link("/production.html#cinema")}">${tr("打开原有播放器", "Open original player")}</a></main>`;
@@ -66,7 +69,8 @@ async function load() {
 }
 function render(play = false) {
   const item = catalog.episodes.find((e) => e.n === episode);
-  document.title =
+  if (publicEpisode) updateEpisode(lang, item);
+  else document.title =
     (filmDemo
       ? tr("星际启程", "Beyond the horizon")
       : tr("万劫不灭道", "The Undying Path")) +
@@ -173,7 +177,7 @@ function select(n, play = false) {
   player.pause();
   episode = n;
   const u = new URL(location.href);
-  u.searchParams.set("episode", n);
+  if (!publicEpisode) u.searchParams.set("episode", n);
   history.replaceState(null, "", u);
   render(play);
 }

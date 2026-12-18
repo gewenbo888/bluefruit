@@ -18,14 +18,15 @@
 
 ## 开发
 
-无需构建：
+使用 Node.js 22 构建静态页面后预览。
 
 ```sh
-python3 -m http.server 4181 --bind 127.0.0.1
+npm run build
+python3 -m http.server 4181 --bind 127.0.0.1 --directory public
 ```
 
 打开 http://127.0.0.1:4181/。
-站点文件：index.html、studio.css、studio.js、catalog.json、prompts.json、assets/。
+中英文首页、播放页、故事库、分镜模板、视频站点地图与 llms.txt 由 scripts/discovery.cjs 从两份 catalog 文件生成。更新目录或页面模板后，运行 `node scripts/discovery.cjs` 刷新仓库中的首页和站点地图快照，再运行 `npm test`。部署使用构建时生成的 public 目录。
 样片保留在 output/，未改写原有视频或 projects/ 中的素材。
 
 ## 部署与检查
