@@ -260,6 +260,15 @@ function mediaPanel() {
           .join("")}</div>`
   }${actions()}`;
 }
+let pendingReturn=null;
+function activeBridge() {
+  return bridge && project?.id===bridge.projectId && project.sourceProjectId;
+}
+function returnStatus(message) {
+  const el=$("#return-status");
+  if (el) el.textContent=message;
+  else notify(message);
+}
 function outputPanel() {
   const last = project.outputs
     .filter((o) => !o.archived && o.assetId && /\.(mp4|webm)$/i.test(o.name))
@@ -271,7 +280,7 @@ function outputPanel() {
           .reduce((n, s) => n + s.duration, 0)
           .toFixed(
             1,
-          )}</strong> ${tr("秒", "seconds")} · ${project.ratio}</p>${last ? `<p class="wizard-help">${tr("最近保存的成片：", "Latest saved video: ")}${esc(last.name)}</p>` : ""}<div class="wizard-result">${last ? `<div data-result="${last.assetId}"></div>` : `<div class="cloud-status">${tr("画面就绪后，点击下方按钮录制成片。", "Once your visuals are ready, record the film below.")}</div>`}</div><div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止录制", "Stop recording")}</button></div><div class="wizard-actions"><button class="button primary" data-action="render">${icon("play")}${tr(last ? "重新录制视频" : "录制并导出视频", last ? "Record a new version" : "Record & export video")}</button>${last ? `<button class="button" data-action="download-video" data-id="${last.id}">${tr("下载视频", "Download video")}</button>` : ""}${last && bridge ? `<button class="button" data-action="return-result">${tr("交回 AI for Money", "Return to AI for Money")}${icon("arrow")}</button>` : ""}<button class="button" data-action="srt">${tr("下载字幕", "Download captions")}</button><button class="button" data-action="backup">${tr("备份完整项目", "Back up project")}</button></div><p class="wizard-help">${tr("按实际时长录制，请保持本页在前台。最长 180 秒。", "Records in real time. Keep this page in the foreground. Maximum 180 seconds.")}</p><div class="wizard-actions"><button class="text-button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button>${last ? `<button class="text-button" data-action="submit">${tr("投稿到蓝果", "Submit to BlueFruit")}</button>` : ""}</div>`
+          )}</strong> ${tr("秒", "seconds")} · ${project.ratio}</p>${last ? `<p class="wizard-help">${tr("最近保存的成片：", "Latest saved video: ")}${esc(last.name)}</p>` : ""}<div class="wizard-result">${last ? `<div data-result="${last.assetId}"></div>` : `<div class="cloud-status">${tr("画面就绪后，点击下方按钮录制成片。", "Once your visuals are ready, record the film below.")}</div>`}</div>${activeBridge() && bridge.paired ? `<p id="return-status" class="wizard-help" role="status">${tr("录制完成后，成片与 SRT 字幕会自动回传到 AI for Money 原项目。请保持原页面打开。","Video and SRT will return automatically after recording. Keep the original AI for Money page open.")}</p>`:""}<div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止录制", "Stop recording")}</button></div><div class="wizard-actions"><button class="button primary" data-action="render">${icon("play")}${tr(last ? "重新录制视频" : "录制并导出视频", last ? "Record a new version" : "Record & export video")}</button>${last ? `<button class="button" data-action="download-video" data-id="${last.id}">${tr("下载视频", "Download video")}</button>` : ""}${last && activeBridge() ? `<button class="button" data-action="return-result">${bridge.paired ? tr("重新回传成片和字幕","Resend video and SRT") : tr("交回 AI for Money", "Return to AI for Money")}${icon("arrow")}</button>` : ""}<button class="button" data-action="srt">${tr("下载字幕", "Download captions")}</button><button class="button" data-action="backup">${tr("备份完整项目", "Back up project")}</button></div><p class="wizard-help">${tr("按实际时长录制，请保持本页在前台。最长 180 秒。", "Records in real time. Keep this page in the foreground. Maximum 180 seconds.")}</p><div class="wizard-actions"><button class="text-button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button>${last ? `<button class="text-button" data-action="submit">${tr("投稿到蓝果", "Submit to BlueFruit")}</button>` : ""}</div>`
       : `<div class="wizard-plan"><h2>${tr("验收标准", "Acceptance criteria")}</h2>${project.checks
           .filter((c) => !c.archived)
           .map(
@@ -701,12 +710,23 @@ async function generatePlan() {
 async function exportFilm() {
   if (project.shots.some((s) => !s.archived && !s.assetId))
     throw Error("media");
+  if (activeBridge() && bridge.paired && project.shots.some(s=>!s.archived && !s.narration.trim())) {
+    changeStep(1);
+    const empty = [...document.querySelectorAll('[data-shot="narration"]')].find(el=>!el.value.trim());
+    empty?.focus();
+    notify(tr("请填写每个镜头的字幕，再录制回传。","Add a caption to every shot before recording for delivery."));
+    return;
+  }
   setBusy(true);
   abort = new AbortController();
   $("#recording").hidden = false;
   try {
+    const snapshot=structuredClone(project);
+    if (activeBridge() && bridge.paired) {
+      for (const shot of snapshot.shots) shot.narration=shot.narration.trim().replace(/\n\s*\n/g,"\n");
+    }
     const result = await renderVideo(
-      structuredClone(project),
+      snapshot,
       (id) => store.get("assets", id),
       {
         signal: abort.signal,
@@ -730,6 +750,7 @@ async function exportFilm() {
       );
     project.outputs.push({
       id: uid(),
+      captions: srt(snapshot),
       name,
       assetId: a.id,
       url: "",
@@ -738,6 +759,10 @@ async function exportFilm() {
     });
     await save();
     render();
+    if (activeBridge() && bridge.paired) {
+      await returnResult();
+      return;
+    }
     notify(
       tr(
         "视频已生成，可预览并下载。",
@@ -905,8 +930,8 @@ function handoff() {
   }, 45000);
 }
 async function returnResult() {
-  if (!bridge || !window.opener || window.opener.closed) {
-    notify(
+  if (!activeBridge() || !window.opener || window.opener.closed) {
+    returnStatus(
       tr(
         "原交付页已关闭。请先备份项目，再在交付工作台导入。",
         "The delivery page is closed. Back up the project, then import it in the delivery workspace.",
@@ -919,17 +944,26 @@ async function returnResult() {
       .at(-1),
     a = o && (await store.get("assets", o.assetId));
   if (!a) throw Error("media");
+  if (bridge.paired && !o.captions) {
+    returnStatus(tr("旧版成片未保存同步字幕，请重新录制。","Record again to create matching captions for this older video."));
+    return;
+  }
+  clearTimeout(pendingReturn?.timer);
+  pendingReturn={id:o.id,timer:setTimeout(()=>{
+    pendingReturn=null;
+    if (activeBridge()) returnStatus(tr("尚未收到保存确认。请检查原页面后重试，或下载成片与字幕。","No confirmation yet. Check the original page and retry, or download both files."));
+  },20000)};
   window.opener.postMessage(
     {
       type: "BLUEFRUIT_RESULT",
       nonce: bridge.nonce,
       sourceProjectId: project.sourceProjectId,
-      output: { id: o.id, name: o.name, mime: a.mime, blob: a.blob },
+      output: { id: o.id, name: o.name, mime: a.mime, blob: a.blob, srt:o.captions },
     },
     bridge.origin,
   );
-  notify(
-    tr("正在把成片交回原项目…", "Returning the film to the original project…"),
+  returnStatus(
+    tr("正在回传成片与字幕…", "Returning video and captions…"),
   );
 }
 
@@ -1076,7 +1110,7 @@ document.addEventListener("click", async (e) => {
         break;
       case "srt":
         download(
-          new Blob([srt(project)], { type: "text/plain" }),
+          new Blob([activeBridge() ? (project.outputs.filter(o=>!o.archived && o.assetId && /\.(mp4|webm)$/i.test(o.name)).at(-1)?.captions || srt(project)) : srt(project)], { type: "text/plain" }),
           project.title + ".srt",
         );
         break;
@@ -1268,19 +1302,19 @@ document.addEventListener("submit", async (e) => {
 });
 window.addEventListener("platform-language", render);
 window.addEventListener("message", (e) => {
-  if (
-    bridge &&
-    e.origin === bridge.origin &&
-    e.source === window.opener &&
-    e.data?.nonce === bridge.nonce &&
-    e.data?.type === "MONEY_RESULT_SAVED"
-  )
-    notify(
-      tr(
-        "成片已交回原项目，可以返回 AI for Money 继续验收。",
-        "The film is saved in the original project. Return to AI for Money for review.",
-      ),
-    );
+  if (!activeBridge() || !pendingReturn || e.origin!==bridge.origin ||
+      e.source!==window.opener || e.data?.nonce!==bridge.nonce ||
+      e.data?.outputId!==pendingReturn.id ||
+      !["MONEY_RESULT_SAVED","MONEY_RESULT_FAILED"].includes(e.data.type)) return;
+  clearTimeout(pendingReturn.timer);
+  pendingReturn=null;
+  if (e.data.type==="MONEY_RESULT_FAILED") {
+    returnStatus(tr("原项目保存失败。请检查存储空间并重试。","Save failed. Check storage and retry."));
+  } else if (e.data.paired) {
+    returnStatus(tr("成片与 SRT 字幕已回传，可返回 AI for Money 验收。","Video and SRT saved. Return to AI for Money to review."));
+  } else {
+    returnStatus(tr("原页面仅确认收到视频，请检查字幕。","The original page only confirmed the video. Check the captions."));
+  }
 });
 async function init() {
   await store.ready;
@@ -1303,6 +1337,8 @@ async function init() {
       if (saved && window.opener)
         bridge = {
           nonce: saved.nonce,
+          paired: saved.paired===true,
+          projectId: project.id,
           origin:
             location.hostname === "127.0.0.1"
               ? "http://127.0.0.1:4192"
@@ -1387,10 +1423,10 @@ async function init() {
       project.goal = b.goal.slice(0, 10000);
       project.scope = String(b.scope || "").slice(0, 10000);
       project.sourceProjectId = String(b.sourceProjectId || "").slice(0, 100);
-      bridge = { nonce, origin: allowed };
+      bridge = { nonce, origin: allowed, paired:b.autoReturnPair===true, projectId:project.id };
       sessionStorage.setItem(
         "bluefruit-handoff-" + project.id,
-        JSON.stringify({ nonce }),
+        JSON.stringify({ nonce, paired:bridge.paired }),
       );
       project.shots = demoShots().map((s) => ({
         id: uid(),
