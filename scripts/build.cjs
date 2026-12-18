@@ -47,6 +47,6 @@ for (const d of ["assets", "output"])
   if (fs.existsSync(d)) {
     fs.mkdirSync(path.join("public", d));
     for (const f of fs.readdirSync(d))
-      if (/\.(jpg|jpeg|png|webp|svg|mp3|mp4)$/i.test(f))
+      if (!/^BF_XUANHUAN_EP0[1-6]_DISPATCH\.mp4$/.test(f) && /\.(jpg|jpeg|png|webp|svg|mp3|mp4)$/i.test(f))
         fs.copyFileSync(path.join(d, f), path.join("public", d, f));
   }

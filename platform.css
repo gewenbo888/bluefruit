@@ -1312,3 +1312,37 @@ body {
 html[lang="en"] body.money {
   --display: Georgia, serif;
 }
+
+.screening-hero small {
+  display: block;
+  color: #ffe0aa;
+  letter-spacing: .07em;
+  margin-bottom: 12px;
+}
+.screening-hero p {
+  max-width: 25em;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.episode-frame img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.65);
+  transform-origin: inherit;
+}
+.episode-frame { transform-origin: 62% 50%; }
+.episode-tile:nth-child(2) .episode-frame { transform-origin: left top; }
+.episode-tile:nth-child(3) .episode-frame { transform-origin: right bottom; }
+.episode-tile:nth-child(4) .episode-frame { transform-origin: 32% 24%; }
+.episode-tile:nth-child(5) .episode-frame { transform-origin: right top; }
+.episode-tile:nth-child(6) .episode-frame { transform-origin: left bottom; }
+.episode-tile:hover .episode-frame img { transform: scale(1.72); }
+.watch-stage { position: relative; }
+.start-playback { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 700px) {
+  .screening-hero { height: 54svh; padding-inline: 20px; }
+  .screening-hero .button { padding-inline: 15px; }
+  .screening-hero p { max-width: 18em; }
+  html:lang(zh) .screening-hero wbr { display: block; }
+}

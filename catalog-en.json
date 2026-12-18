@@ -6,7 +6,27 @@
       "h": "Each stele seals an ancient god. The ninth has cracked.",
       "syn": "Nine steles stand along the spine of the realm, each holding down an ancient god who refuses to die. Their keepers remain silent for generations, until the ninth stone cracks. It can be repaired, but the material it requires is the name of a living person.",
       "id": "story-1",
-      "stage": "In development"
+      "stage": "In development",
+      "shots": [
+        {
+          "title": "The steles",
+          "description": "Nine steles rise above the clouds. The keeper passes the first with a lantern.",
+          "narration": "An ancient god sleeps beneath each stone.",
+          "duration": 3
+        },
+        {
+          "title": "The fracture",
+          "description": "The lantern goes out. Red light leaks through a crack in the ninth stone.",
+          "narration": "Tonight, the ninth one cracked.",
+          "duration": 3
+        },
+        {
+          "title": "The register",
+          "description": "The keeper opens the register. Only his own name remains on the last page.",
+          "narration": "To mend it, you need the name of someone living.",
+          "duration": 4
+        }
+      ]
     },
     {
       "g": "xh",
@@ -38,7 +58,27 @@
       "h": "Memories rent by the hour. Someone has borrowed her first love.",
       "syn": "In 2088, renting out memories is legal. In her records she finds one memory borrowed seventeen times by the same stranger. Inside it is a person she no longer remembers at all.",
       "id": "story-5",
-      "stage": "In development"
+      "stage": "In development",
+      "shots": [
+        {
+          "title": "Rental history",
+          "description": "On the night bus she opens her memory bill. An old entry jumps to the top.",
+          "narration": "In 2088, memories rent by the hour.",
+          "duration": 3
+        },
+        {
+          "title": "Rental 17",
+          "description": "She zooms in on a summer recording. The counter flips from 16 to 17.",
+          "narration": "Who rented my first love again?",
+          "duration": 3
+        },
+        {
+          "title": "A stranger",
+          "description": "In the replay, a boy smiles and reaches out. Her puzzled face reflects in the window.",
+          "narration": "I don’t remember him at all.",
+          "duration": 4
+        }
+      ]
     },
     {
       "g": "sf",
@@ -62,7 +102,27 @@
       "h": "Rule five requires you to break rule seven.",
       "syn": "On her first night at a new school, ten rules appear at the back of the classroom: do not answer the extra name during roll call; do not look outside after 10:40; rule five requires you to break rule seven. The rules protect those who follow them, except the person who follows both five and seven.",
       "id": "story-8",
-      "stage": "In development"
+      "stage": "In development",
+      "shots": [
+        {
+          "title": "First night",
+          "description": "In an empty classroom, the new student stops before ten rules on the wall.",
+          "narration": "Follow every rule during evening study.",
+          "duration": 3
+        },
+        {
+          "title": "Rule five",
+          "description": "A flashlight reveals rule five. A red arrow points down to rule seven.",
+          "narration": "Rule five. You must break rule seven.",
+          "duration": 3
+        },
+        {
+          "title": "The window",
+          "description": "At 10:40, rule seven forbids looking outside. Three soft knocks sound on the glass.",
+          "narration": "Should I turn around?",
+          "duration": 4
+        }
+      ]
     },
     {
       "g": "gz",
@@ -101,7 +161,7 @@
     {
       "n": 1,
       "title": "Episode 01 · The Summoning Token Shatters",
-      "src": "output/BF_XUANHUAN_EP01_DISPATCH.mp4",
+      "src": "assets/season-1-1.mp4",
       "duration": 50,
       "resolution": "1080 × 1920",
       "fps": "25",
@@ -110,7 +170,7 @@
     {
       "n": 2,
       "title": "Episode 02 · Twin Pupils in the Sword Abyss",
-      "src": "output/BF_XUANHUAN_EP02_DISPATCH.mp4",
+      "src": "assets/season-1-2.mp4",
       "duration": 60,
       "resolution": "1080 × 1920",
       "fps": "25",
@@ -119,7 +179,7 @@
     {
       "n": 3,
       "title": "Episode 03 · The Alliance and the Awakening",
-      "src": "output/BF_XUANHUAN_EP03_DISPATCH.mp4",
+      "src": "assets/season-1-3.mp4",
       "duration": 60,
       "resolution": "1080 × 1920",
       "fps": "25",
@@ -128,7 +188,7 @@
     {
       "n": 4,
       "title": "Episode 04 · The Chaos Lotus and the Shattered Gate",
-      "src": "output/BF_XUANHUAN_EP04_DISPATCH.mp4",
+      "src": "assets/season-1-4.mp4",
       "duration": 60,
       "resolution": "1080 × 1920",
       "fps": "25",
@@ -137,7 +197,7 @@
     {
       "n": 5,
       "title": "Episode 05 · A Sword Beyond Cause and Effect",
-      "src": "output/BF_XUANHUAN_EP05_DISPATCH.mp4",
+      "src": "assets/season-1-5.mp4",
       "duration": 60,
       "resolution": "1080 × 1920",
       "fps": "25",
@@ -146,7 +206,7 @@
     {
       "n": 6,
       "title": "Episode 06 · The Final Battle · Season Finale",
-      "src": "output/BF_XUANHUAN_EP06_DISPATCH.mp4",
+      "src": "assets/season-1-6.mp4",
       "duration": 60,
       "resolution": "1080 × 1920",
       "fps": "25",
