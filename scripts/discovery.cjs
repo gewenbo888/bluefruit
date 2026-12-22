@@ -61,7 +61,8 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
       <a class="button primary" href="${href(episodePath(1))}">${t("免费看第 1 集","Watch episode 1")}</a></div></section>
       <section class="platform-section"><h2>${t("选集","Episodes")}</h2>${episodeLinks}</section>
       <section class="platform-section" id="stories"><h2><a href="${library}">${libraryName}</a></h2>
-      ${templates.map(s => `<a class="continue-row" href="${href(templatePath(s))}">${esc(s.t)} · ${esc(s.h)}</a>`).join("")}</section>`, "platform-home.js");
+      ${templates.map(s => `<a class="continue-row" href="${href(templatePath(s))}">${esc(s.t)} · ${esc(s.h)}</a>`).join("")}</section>
+      <footer class="platform-footer"><span>${t("蓝果短剧 · 观看、创作，让故事继续。", "BlueFruit · Watch, create, keep the story going.")}</span><div><a href="${href("/production.html#commercial")}">${t("制作咨询", "Production enquiries")}</a><a href="https://ai-for-money.psyverse.fun/" target="_blank" rel="noopener noreferrer">AI for Money</a><a href="https://sovereign-ai.psyverse.fun/" target="_blank" rel="noopener noreferrer">Sovereign AI Kits</a><a href="https://psyverse.fun/pay#arsenal" target="_blank" rel="noopener noreferrer">${t("《现实主权》& 工程包", "Pro Kits & Vending")}</a><a href="https://psyverse.fun/payment" target="_blank" rel="noopener noreferrer">${t("官方收款", "Settlement")}</a></div></footer>`, "platform-home.js");
 
     for (const e of episodes) {
       const info = episodeInfo(lang, e);
@@ -70,7 +71,9 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
         <div class="watch-stage"><video controls playsinline preload="none" poster="${info.image}" src="/${esc(e.src)}" aria-label="${esc(e.title)}"></video></div>
         <h1>${esc(info.schema.name)}</h1><p>${e.duration}${t(" 秒 · 免费中文分镜样片", "s · Free storyboard · Chinese audio")}</p>
         <h2>${t("本集文稿", "Episode transcript")}</h2><div class="watch-notes"><p>${esc(e.transcript)}</p></div></section>
-        <aside><h2>${t("选集","Episodes")}</h2>${episodeLinks}</aside></div></article>`, "platform-watch.js");
+        <aside><h2>${t("选集","Episodes")}</h2>${episodeLinks}
+        <p class="small muted"><a class="text-button" href="https://psyverse.fun/payment" target="_blank" rel="noopener noreferrer">${t("赞赏 / 商务直结（微信·支付宝·Web3）", "Support / Direct Settlement")}</a> · <a class="text-button" href="https://psyverse.fun/pay#arsenal" target="_blank" rel="noopener noreferrer">${t("获取 BlueFruit 工程包 · 自贩机", "Pro Kits · Digital Vending")}</a></p>
+        ${e.n === 6 ? `<p class="small muted">${t("已到第 6 集大结局：支持扫码赞赏催更科幻《深空长城》、魔幻《禁忌法典》、奇幻《天穹发条龙》与科普系列。", "Season finale reached: scan to support upcoming Sci-Fi, Dark Magic, High Fantasy & Science episodes.")}</p>` : ""}</aside></div></article>`, "platform-watch.js");
     }
     const intro = t("十二个原创故事设定，涵盖玄幻、科幻、怪谈与无限流。《镇魂碑》《记忆出租屋》《晚自习十条》附可编辑的三镜头分镜。这里的故事尚未成片。",
       "Explore 12 original story concepts, from fantasy to science fiction. Three include editable shot lists. These concepts are not finished films.");
@@ -99,6 +102,13 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
     }
     guide.push("");
   }
+  guide.push(
+    "## Support & Pro Kits",
+    "",
+    "- [Direct Settlement (WeChat · Alipay · Web3 · PayPal)](https://psyverse.fun/payment): Official settlement & creator support channel.",
+    "- [BlueFruit Pro Kits & Digital Vending](https://psyverse.fun/pay#arsenal): Support full-season updates and download 1080x1920 AI short drama templates.",
+    ""
+  );
   write("llms.txt", guide.join("\n"));
   write("sitemap.txt", pages.map(({ url }) => site + url).join("\n") + "\n");
   const entries = pages.map(({ url, info }) => {
