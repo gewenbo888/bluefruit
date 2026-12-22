@@ -9,15 +9,25 @@ export const series = lang => lang === "en" ? "The Undying Path" : "万劫不灭
 export const brand = lang => lang === "en" ? "BlueFruit" : "蓝果短剧";
 export const art = "/assets/story-xh.jpg";
 
+export function seasonOverview(lang, episodes) {
+  const seconds = episodes.reduce((total, e) => total + e.duration, 0);
+  const minutes = Math.floor(seconds / 60);
+  const en = lang === "en";
+  const facts = en
+    ? `Season 1 runs ${minutes} min ${seconds % 60} sec across ${episodes.length} free vertical storyboards. Each has Chinese narration and a transcript in Chinese and English.`
+    : `第一季共 ${episodes.length} 集，全长 ${minutes} 分 ${seconds % 60} 秒。每集都是可免费观看的竖屏分镜样片，配中文旁白和中英文文稿。`;
+  return `<p class="season-overview">${facts} <a href="/llms-full.txt">${en ? "Read all transcripts and storyboards" : "阅读全季文稿与故事分镜"} →</a></p>`;
+}
+
 export function episodeInfo(lang, item) {
   const en = lang === "en";
   const path = episodePath(item.n);
   const name = `${series(lang)} · ${item.title}`;
   const image = `/assets/season-1-${item.n}.jpg`;
-  const intro = item.transcript.split("\n")[0];
+  const intro = item.synopsis || item.transcript.split("\n")[0];
   const description = en
-    ? `${intro} Free ${item.duration}s storyboard with Chinese narration and English transcript.`
-    : `${intro}免费观看《万劫不灭道》第${item.n}集，${item.duration}秒分镜样片，含中文旁白、字幕和文稿。`;
+    ? `${intro} ${item.duration}s · Chinese audio, English transcript.`
+    : `${intro}《万劫不灭道》第${item.n}集，${item.duration}秒免费分镜样片，含中文旁白和文稿。`;
   const url = site + route(lang, path);
   return {
     path, title: name + " | " + brand(lang), image, description,
@@ -26,7 +36,9 @@ export function episodeInfo(lang, item) {
       thumbnailUrl: site + image, contentUrl: site + "/" + item.src,
       uploadDate: "2026-12-18T08:32:54+08:00", duration: `PT${item.duration}S`,
       inLanguage: "zh-CN", isAccessibleForFree: true, transcript: item.transcript,
-      isPartOf: { "@type": "CreativeWorkSeries", name: series(lang), url: site + route(lang) },
+      encodingFormat: "video/mp4",
+      mainEntityOfPage: { "@type": "WebPage", url, name, inLanguage: en ? "en" : "zh-CN" },
+      isPartOf: { "@type": "CreativeWorkSeries", "@id": site + "/#season-1", name: series(lang), url: site + route(lang) },
     },
   };
 }
@@ -51,6 +63,9 @@ export function metadata(lang, { path, title, description, image = art, schema }
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site + image}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${site + image}">
 <script type="application/ld+json">${graph}</script>`;
 }
 
@@ -63,6 +78,6 @@ export function updateEpisode(lang, item) {
   history.replaceState(null, "", url);
   const template = document.createElement("template");
   template.innerHTML = metadata(lang, info);
-  document.head.querySelectorAll('title,meta[name="description"],meta[property^="og:"],meta[name="twitter:card"],link[rel="canonical"],link[hreflang],script[type="application/ld+json"]').forEach(el => el.remove());
+  document.head.querySelectorAll('title,meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[type="application/ld+json"]').forEach(el => el.remove());
   document.head.append(template.content);
 }

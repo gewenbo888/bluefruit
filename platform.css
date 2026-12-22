@@ -421,12 +421,22 @@ body {
   font-size: 13px;
   margin-top: 8px;
 }
+.season-overview,
+.episode-synopsis {
+  color: var(--muted);
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.season-overview a {
+  color: var(--accent);
+}
 .episode-list {
   display: grid;
   gap: 8px;
   margin: 20px 0;
 }
-.episode-list button {
+.episode-list a {
   display: flex;
   text-align: left;
   gap: 12px;
@@ -440,12 +450,12 @@ body {
   font-size: 13px;
   min-height: 56px;
 }
-.episode-list button[aria-current="true"] {
+.episode-list a[aria-current="true"] {
   background: var(--soft);
   border-color: var(--line);
   color: var(--ink);
 }
-.episode-list button span {
+.episode-list a span {
   font:
     23px Georgia,
     serif;
@@ -975,12 +985,12 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 7px;
   }
-  .episode-list button {
+  .episode-list a {
     min-height: 66px;
     padding: 10px 9px;
     font-size: 12px;
   }
-  .episode-list button span {
+  .episode-list a span {
     font-size: 20px;
   }
   .wizard-wrap {

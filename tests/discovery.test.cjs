@@ -63,3 +63,40 @@ test("tracked public entry files match the build", () => {
   for (const file of ["index.html", "sitemap.xml"])
     assert.equal(read(file), fs.readFileSync(path.join(__dirname, "..", file), "utf8"));
 });
+
+test("readers and crawlers see the same episodes, plots, transcripts and story concepts", () => {
+  const fullText = read("llms-full.txt");
+  for (const url of urls) assert.ok(fullText.includes(`(${url})`), url);
+  for (const prefix of ["", "/en"]) {
+    const catalog = require(prefix ? "../catalog-en.json" : "../catalog.json");
+    const home = read(prefix ? "/en.html" : "/");
+    assert.match(home, /id="screenings"/);
+    assert.match(home, /href="\/llms-full\.txt"/);
+    assert.ok(home.includes(`href="/production.html?lang=${prefix ? "en" : "zh"}#commercial"`));
+    const graph = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])["@graph"];
+    const season = graph.find(entity => entity["@type"] === "CreativeWorkSeries");
+    assert.equal(season.hasPart.length, catalog.episodes.length);
+    const descriptions = new Set();
+    for (const ep of catalog.episodes) {
+      const html = read(`${prefix}/episodes/${ep.n}.html`);
+      const v = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+      assert.equal(v["@id"], season.hasPart[ep.n - 1]["@id"]);
+      assert.equal(v.isPartOf["@id"], season["@id"]);
+      assert.equal(v.inLanguage, "zh-CN");
+      assert.equal(v.mainEntityOfPage.inLanguage, prefix ? "en" : "zh-CN");
+      assert.ok(v.description.startsWith(ep.synopsis));
+      assert.ok(html.includes(`<p class="episode-synopsis">${ep.synopsis}</p>`));
+      assert.ok(html.includes(`<meta name="twitter:image" content="${v.thumbnailUrl}">`));
+      assert.ok(read("llms.txt").includes(ep.synopsis));
+      assert.ok(fullText.includes(ep.transcript));
+      assert.ok(fullText.includes(ep.synopsis));
+      assert.ok(sitemap.includes(`<video:description>${v.description}</video:description>`));
+      descriptions.add(v.description);
+    }
+    assert.equal(descriptions.size, catalog.episodes.length);
+    for (const story of catalog.stories) {
+      assert.ok(fullText.includes(story.syn));
+      for (const shot of story.shots || []) assert.ok(fullText.includes(shot.narration));
+    }
+  }
+});
