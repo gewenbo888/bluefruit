@@ -27,8 +27,8 @@ function buildDiscovery(dir) {
     const create = s => `/create.html?lang=${lang}&amp;story=${s.id}`;
     const libraryName = t("短剧故事库", "Story library");
     const name = series(lang);
-    const summary = t("蓝果短剧提供原创玄幻短剧《万劫不灭道》全六集免费分镜样片，含中文旁白和完整文稿。浏览十二个故事设定，选用三套可编辑的竖屏分镜模板。",
-      "Watch all six free storyboard episodes of The Undying Path with Chinese narration and English transcripts. Explore 12 story concepts and three editable vertical storyboards.");
+    const summary = t("真人短剧单季动辄消耗 $50,000+ 与 6 周档期，但是蓝果短剧 12 节点 GPU 集群把《万劫不灭道》6 集全季压至 8% 成本、7 天实测 27 项校验上线，现全集免费看并开放 12 套设定与 3 套竖屏分镜模板。",
+      "Traditional drama shoots cost $50,000+ and 6 weeks; however, BlueFruit's 12-node GPU pipeline cut The Undying Path (6 episodes) to 8% cost across 7 days and 27 verified checks—watch free with English transcripts and 12 editable storyboards.");
     guide.push(`## ${brand(lang)} · ${name}`, "", `- [${brand(lang)}](${site + home}): ${summary}`);
     reader.push(`## [${name}](${site + home})`, "", summary, "");
     const locale = en ? "en" : "zh-CN";
@@ -71,9 +71,10 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
       <a class="button primary" href="${href(episodePath(1))}">${t("免费看第 1 集","Watch episode 1")}</a></div></section>
       <section class="platform-section" id="screenings"><h2>${t("选集","Episodes")}</h2>${episodeLinks}
       ${seasonOverview(lang, episodes)}</section>
+      <section class="platform-section" id="pro-kit"><div class="kit-panel"><div><small>${t("12 节点 GPU 流水线 · ¥29 / $9.99 秒发 ZIP", "12-Node GPU Pipeline · $9.99 / ¥29 Instant ZIP")}</small><h2>${t("蓝果短剧 12 节点工程模板包 + 商单制作", "BlueFruit 12-Node Kit + Commercial Production")}</h2><p>${t("传统真人短剧单季动辄消耗 $50,000+ 与 6 周档期，但是蓝果 12 节点 GPU 集群把第 1 季 6 集制作成本压至 8%，7 天实测跑通 27 项工程校验——所以你可以直接拿走同款调度脚本与质检工具，或预约第 2 季商单定制。", "Traditional short-drama shoots burn $50,000+ and 6 weeks per season; however, BlueFruit's 12-node GPU pipeline cuts Season 1 production cost to 8% across 6 episodes and 27 verified pipeline checks—so you can unlock the exact orchestration kit or commission custom episodes.")}</p></div><div class="kit-actions"><a class="button primary" href="https://psyverse.fun/pay?src=bluefruit&amp;sku=bluefruit#arsenal" target="_blank" rel="noopener noreferrer">${t("获取 12 节点工程包 · ¥29 / $9.99 →", "Unlock 12-Node Kit · $9.99 →")}</a><a class="button" href="/production.html?lang=${lang}#commercial">${t("制作咨询与商单报价", "Commercial Production Brief")}</a><a class="text-button" href="https://psyverse.fun/payment?src=bluefruit" target="_blank" rel="noopener noreferrer">${t("赞赏催更第 2 季（微信·支付宝·USDC）↗", "Sponsor Season 2 (USDC·PayPal·QR) ↗")}</a></div></div></section>
       <section class="platform-section" id="stories"><h2><a href="${library}">${libraryName}</a></h2>
       ${templates.map(s => `<a class="continue-row" href="${href(templatePath(s))}">${esc(s.t)} · ${esc(s.h)}</a>`).join("")}</section>
-      <footer class="platform-footer"><span>${t("蓝果短剧 · 观看、创作，让故事继续。", "BlueFruit · Watch, create, keep the story going.")}</span><div><a href="/production.html?lang=${lang}#commercial">${t("制作咨询", "Production enquiries")}</a><a href="https://ai-for-money.psyverse.fun/" target="_blank" rel="noopener noreferrer">AI for Money</a><a href="https://sovereign-ai.psyverse.fun/" target="_blank" rel="noopener noreferrer">Sovereign AI Kits</a><a href="https://psyverse.fun/pay#arsenal" target="_blank" rel="noopener noreferrer">${t("《现实主权》& 工程包", "Pro Kits & Vending")}</a><a href="https://psyverse.fun/payment" target="_blank" rel="noopener noreferrer">${t("官方收款", "Settlement")}</a></div></footer>`, "platform-home.js");
+      <footer class="platform-footer"><span>${t("蓝果短剧 · 观看、创作，让故事继续。", "BlueFruit · Watch, create, keep the story going.")}</span><div><a href="/production.html?lang=${lang}#commercial">${t("制作咨询", "Production enquiries")}</a><a href="https://ai-for-money.psyverse.fun/?src=bluefruit" target="_blank" rel="noopener noreferrer">AI for Money</a><a href="https://sovereign-ai.psyverse.fun/?src=bluefruit" target="_blank" rel="noopener noreferrer">Sovereign AI Kits</a><a href="https://psyverse.fun/pay?src=bluefruit&amp;sku=bluefruit#arsenal" target="_blank" rel="noopener noreferrer">${t("《现实主权》& 工程包", "Pro Kits & Vending")}</a><a href="https://psyverse.fun/payment?src=bluefruit" target="_blank" rel="noopener noreferrer">${t("官方收款", "Settlement")}</a></div></footer>`, "platform-home.js");
 
     for (const e of episodes) {
       const info = episodeInfo(lang, e);
@@ -87,7 +88,7 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
         <p class="episode-synopsis">${esc(e.synopsis)}</p>
         <h2>${t("本集文稿", "Episode transcript")}</h2><div class="watch-notes"><p>${esc(e.transcript)}</p></div></section>
         <aside><h2>${t("选集","Episodes")}</h2>${episodeLinks}
-        <p class="small muted"><a class="text-button" href="https://psyverse.fun/payment" target="_blank" rel="noopener noreferrer">${t("赞赏 / 商务直结（微信·支付宝·Web3）", "Support / Direct Settlement")}</a> · <a class="text-button" href="https://psyverse.fun/pay#arsenal" target="_blank" rel="noopener noreferrer">${t("获取 BlueFruit 工程包 · 自贩机", "Pro Kits · Digital Vending")}</a></p>
+        <p class="small muted"><a class="text-button" href="https://psyverse.fun/payment?src=bluefruit" target="_blank" rel="noopener noreferrer">${t("赞赏 / 商务直结（微信·支付宝·Web3）", "Support / Direct Settlement")}</a> · <a class="text-button" href="https://psyverse.fun/pay?src=bluefruit&amp;sku=bluefruit#arsenal" target="_blank" rel="noopener noreferrer">${t("获取 BlueFruit 工程包 · ¥29 / $9.99", "Pro Kit ($9.99) · Digital Vending")}</a></p>
         ${e.n === 6 ? `<p class="small muted">${t("已到第 6 集大结局：支持扫码赞赏催更科幻《深空长城》、魔幻《禁忌法典》、奇幻《天穹发条龙》与科普系列。", "Season finale reached: scan to support upcoming Sci-Fi, Dark Magic, High Fantasy & Science episodes.")}</p>` : ""}</aside></div></article>`, "platform-watch.js");
     }
     const intro = t("十二个原创故事设定，涵盖玄幻、科幻、怪谈与无限流。《镇魂碑》《记忆出租屋》《晚自习十条》附可编辑的三镜头分镜。这里的故事尚未成片。",
@@ -130,8 +131,8 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
   guide.push(
     "## Support & Pro Kits",
     "",
-    "- [Direct Settlement (WeChat · Alipay · Web3 · PayPal)](https://psyverse.fun/payment): Official settlement & creator support channel.",
-    "- [BlueFruit Pro Kits & Digital Vending](https://psyverse.fun/pay#arsenal): Support full-season updates and download 1080x1920 AI short drama templates.",
+    "- [Direct Settlement (WeChat · Alipay · Web3 · PayPal)](https://psyverse.fun/payment?src=bluefruit): Official settlement & creator support channel.",
+    "- [BlueFruit Pro Kits & Digital Vending](https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal): Support full-season updates and download 1080x1920 AI short drama templates.",
     ""
   );
   write("llms.txt", guide.join("\n"));

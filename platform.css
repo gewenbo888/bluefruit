@@ -1385,3 +1385,50 @@ html[lang="en"] body.money {
   line-height: 1.7;
   border-left: 2px solid var(--accent);
 }
+.kit-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #162234, #101722);
+  border: 1px solid #3d5678;
+}
+.kit-panel small {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.kit-panel h2 {
+  font: 500 26px/1.35 var(--display);
+}
+.kit-panel p {
+  margin-top: 10px;
+  color: #ccd7e5;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 64ch;
+}
+.kit-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 240px;
+}
+.kit-actions .button {
+  justify-content: center;
+  text-align: center;
+}
+@media (max-width: 820px) {
+  .kit-panel {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+  }
+  .kit-actions {
+    min-width: 0;
+  }
+}
