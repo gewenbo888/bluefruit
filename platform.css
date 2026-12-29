@@ -1418,6 +1418,9 @@ html[lang="en"] body.money {
   line-height: 1.7;
   max-width: 64ch;
 }
+.episode-unlock-panel {
+  margin-top: 24px;
+}
 .kit-actions {
   display: flex;
   flex-direction: column;

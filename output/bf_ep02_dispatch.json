@@ -1,8 +1,39 @@
 {
+  "matrix_isolation": "BUSINESS_TECH_ONLY",
+  "forbidden_matrix": "BABY_SON_MATRIX",
+  "chrome_port": 9223,
   "videoPath": "/Users/geir/Downloads/AI/bluefruit/output/BF_XUANHUAN_EP02_DISPATCH.mp4",
-  "fullTitle": "《万劫不灭道》第02集：重瞳开天！一指灭三千魔教帝兵 #短剧 #AI短剧 #玄幻 #蓝果短剧",
+  "episode_id": "BF-XUANHUAN-EP02",
+  "series": "万劫不灭道",
+  "episode": 2,
+  "genre": "玄幻 (Eastern Fantasy)",
+  "fullTitle": "《万劫不灭道》第02集：剑渊重瞳！一指碎帝兵，三千魔教化齑粉 #短剧 #AI短剧 #玄幻 #蓝果短剧",
   "shortTitle": "万劫不灭道第02集",
-  "descText": "重瞳本是无敌路，何须再借他人骨！万丈剑渊底九天雷动，一指断帝兵！蓝果短剧（BlueFruit）AI原生短剧厂牌玄幻巨献。全集抢先看直达独立站：https://bluefruit.psyverse.fun/ 或自贩机直接解锁：https://psyverse.fun/pay",
-  "pinnedComment": "🔥 独立站超前点播：第 3 集真仙降世现已在独立站上线！支持 Base USDC / 微信扫码秒结 1 元买断全季：https://bluefruit.psyverse.fun/ （自贩机直结：https://psyverse.fun/pay）",
-  "platforms": ["bilibili", "xiaohongshu", "douyin", "kuaishou"]
+  "descText": "重瞳本是无敌路，何须再借他人骨！三大长老祭出准帝祖器，少年只伸出一指——咔嚓！\n蓝果短剧 (BlueFruit) 续集连播直达：https://bluefruit.psyverse.fun/episodes/2.html\n赞赏支持 / 商务直结：https://psyverse.fun/payment?src=bluefruit\nBlueFruit 工程包 / 数字自贩机：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "pinnedComment": "🔥 第 3 集《仙盟合围与太古神魔觉醒》已在独立站上线：https://bluefruit.psyverse.fun/episodes/3.html ｜ 赞赏催更：https://psyverse.fun/payment?src=bluefruit ｜ 获取工程包：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "tags": [
+    "AI短剧",
+    "玄幻",
+    "万劫不灭道",
+    "蓝果短剧",
+    "BlueFruit"
+  ],
+  "target_accounts": {
+    "youtube_shorts": "wenbo ge",
+    "twitter_x": "@TrustlessX",
+    "tiktok": "@wenboge8",
+    "creator_chrome_9223": [
+      "bilibili",
+      "douyin",
+      "xiaohongshu",
+      "kuaishou",
+      "channels"
+    ]
+  },
+  "conversion_links": {
+    "payment_identity": "https://psyverse.fun/payment?src=bluefruit",
+    "pro_kit": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+    "pay_qr": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=qr#arsenal",
+    "pay_usdc": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=usdc#arsenal"
+  }
 }

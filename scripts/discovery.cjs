@@ -85,11 +85,14 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
       reader.push(`### [${e.title}](${site + href(info.path)})`, "",
         `${e.duration}${t(" 秒 · 中文旁白", "s · Chinese audio")} · ${e.resolution}`, "",
         e.synopsis, "", t("文稿", "Transcript"), "", e.transcript, "");
+      const episodeUnlockPanel = e.n === 6
+        ? `\n        <section class="kit-panel episode-unlock-panel"><div><small>${t("第 6 集大结局 · 扫码秒发 12 节点工程包", "Season 1 Finale · Instant 12-Node Kit")}</small><h2>${t("解锁 BlueFruit 12 节点模板包 + 催更五大题材第 2 季", "Unlock the 12-Node Kit & Sponsor Season 2")}</h2><p>${t("单集成本仅真人剧 8%：立即扫码或链上支付 ¥29 / $9.99，秒发《万劫不灭道》《深空长城》《禁忌法典》《天穹发条龙》《线粒体》全套调度与质检脚本 ZIP。", "8% cost of live-action shoots: scan QR or pay USDC ($9.99 / ¥29) to instantly unlock the full orchestration, FFmpeg & forensics kit ZIP across all 5 genres.")}</p></div><div class="kit-actions"><a class="button primary" href="https://psyverse.fun/pay?src=bluefruit&amp;sku=bluefruit&amp;pay=qr#arsenal" target="_blank" rel="noopener noreferrer">${t("微信 / 支付宝扫码 · ¥29 →", "Scan WeChat / Alipay · ¥29 →")}</a><a class="button" href="https://psyverse.fun/pay?src=bluefruit&amp;sku=bluefruit&amp;pay=usdc#arsenal" target="_blank" rel="noopener noreferrer">${t("USDC 链上秒结 · $9.99 →", "Pay with USDC · $9.99 →")}</a><a class="text-button" href="https://psyverse.fun/payment?src=bluefruit" target="_blank" rel="noopener noreferrer">${t("官方纯收款（PayPal · ETH · 赞赏）↗", "Direct Settlement (PayPal · ETH) ↗")}</a></div></section>`
+        : "";
       page(info, `<article class="watch-main"><div class="watch-layout"><section>
         <div class="watch-stage"><video controls playsinline preload="metadata" poster="${info.image}" src="/${esc(e.src)}" aria-label="${esc(e.title)}"></video></div>
         <h1>${esc(info.schema.name)}</h1><p>${e.duration}${t(" 秒 · 免费中文动态漫", "s · Motion comic · Chinese audio")}</p>
         <p class="episode-synopsis">${esc(e.synopsis)}</p>
-        <h2>${t("本集文稿", "Episode transcript")}</h2><div class="watch-notes"><p>${esc(e.transcript)}</p></div></section>
+        <h2>${t("本集文稿", "Episode transcript")}</h2><div class="watch-notes"><p>${esc(e.transcript)}</p></div>${episodeUnlockPanel}</section>
         <aside><h2>${t("选集","Episodes")}</h2>${episodeLinks}
         <p class="small muted"><a class="text-button" href="https://psyverse.fun/payment?src=bluefruit" target="_blank" rel="noopener noreferrer">${t("赞赏 / 商务直结（微信·支付宝·Web3）", "Support / Direct Settlement")}</a> · <a class="text-button" href="https://psyverse.fun/pay?src=bluefruit&amp;sku=bluefruit#arsenal" target="_blank" rel="noopener noreferrer">${t("获取 BlueFruit 工程包 · ¥29 / $9.99", "Pro Kit ($9.99) · Digital Vending")}</a></p>
         ${e.n === 6 ? `<p class="small muted">${t("已到第 6 集大结局：支持扫码赞赏催更科幻《深空长城》、魔幻《禁忌法典》、奇幻《天穹发条龙》与科普系列。", "Season finale reached: scan to support upcoming Sci-Fi, Dark Magic, High Fantasy & Science episodes.")}</p>` : ""}</aside></div></article>`, "platform-watch.js");

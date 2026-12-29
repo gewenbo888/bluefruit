@@ -1,8 +1,39 @@
 {
+  "matrix_isolation": "BUSINESS_TECH_ONLY",
+  "forbidden_matrix": "BABY_SON_MATRIX",
+  "chrome_port": 9223,
   "videoPath": "/Users/geir/Downloads/AI/bluefruit/output/BF_XUANHUAN_EP01_DISPATCH.mp4",
+  "episode_id": "BF-XUANHUAN-EP01",
+  "series": "万劫不灭道",
+  "episode": 1,
+  "genre": "玄幻 (Eastern Fantasy)",
   "fullTitle": "《万劫不灭道》第01集：引仙令碎裂！天道逆转，凡躯成圣 #短剧 #AI短剧 #玄幻 #蓝果短剧",
   "shortTitle": "万劫不灭道第01集",
-  "descText": "天道无情，以万物为刍狗。引仙令碎，凡躯逆苍穹！蓝果短剧（BlueFruit）AI原生短剧厂牌玄幻巨献。全季超前点播解锁，请直达独立站：https://bluefruit.psyverse.fun/ 或自贩机直接解锁：https://psyverse.fun/pay",
-  "pinnedComment": "🔥 独立站超前点播：第 2 集现已在独立站上线！支持 Base USDC / 微信扫码秒结 1 元买断全季：https://bluefruit.psyverse.fun/ （自贩机直结：https://psyverse.fun/pay）",
-  "platforms": ["bilibili", "xiaohongshu", "douyin", "kuaishou"]
+  "descText": "引仙令碎裂，万道九天雷劫撕裂青云宗山门！被抽去至尊骨的弃子在剑渊底睁开重瞳！\n蓝果短剧 (BlueFruit) 全季免费预览直达：https://bluefruit.psyverse.fun/episodes/1.html\n赞赏支持 / 商务直结：https://psyverse.fun/payment?src=bluefruit\nBlueFruit 工程包 / 数字自贩机：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "pinnedComment": "🔥 《万劫不灭道》全 6 集工程样片已在蓝果独立站免费上线：https://bluefruit.psyverse.fun/episodes/2.html ｜ 赞赏催更 / 商务结款：https://psyverse.fun/payment?src=bluefruit ｜ 获取工程包：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "tags": [
+    "AI短剧",
+    "玄幻",
+    "万劫不灭道",
+    "蓝果短剧",
+    "BlueFruit"
+  ],
+  "target_accounts": {
+    "youtube_shorts": "wenbo ge",
+    "twitter_x": "@TrustlessX",
+    "tiktok": "@wenboge8",
+    "creator_chrome_9223": [
+      "bilibili",
+      "douyin",
+      "xiaohongshu",
+      "kuaishou",
+      "channels"
+    ]
+  },
+  "conversion_links": {
+    "payment_identity": "https://psyverse.fun/payment?src=bluefruit",
+    "pro_kit": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+    "pay_qr": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=qr#arsenal",
+    "pay_usdc": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=usdc#arsenal"
+  }
 }
