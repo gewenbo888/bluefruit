@@ -100,3 +100,22 @@ test("readers and crawlers see the same episodes, plots, transcripts and story c
     }
   }
 });
+
+test("episode sitemap and story links lead to canonical bilingual watch pages", () => {
+  const episodes = read("episodes.xml");
+  const paths = [...episodes.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  assert.deepEqual(paths, urls.filter(url => url.includes("/episodes/")));
+  assert.equal(new Set(paths).size, 12);
+  assert.ok(fs.readFileSync(path.join(__dirname, "..", "robots.txt"), "utf8")
+    .includes("Sitemap: " + site + "/episodes.xml"));
+  for (const url of urls.filter(url => url.includes("/stories"))) {
+    const pathname = new URL(url).pathname;
+    const prefix = pathname.startsWith("/en/") ? "/en" : "";
+    assert.ok(read(pathname).includes('href="' + prefix + '/episodes/1.html"'));
+  }
+  for (const url of paths) {
+    const html = read(new URL(url).pathname);
+    assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+    assert.ok(html.includes('<video controls playsinline preload="metadata"'));
+  }
+});

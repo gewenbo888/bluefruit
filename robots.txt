@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bluefruit.psyverse.fun/sitemap.xml
+Sitemap: https://bluefruit.psyverse.fun/episodes.xml

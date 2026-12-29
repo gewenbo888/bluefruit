@@ -2,6 +2,7 @@ const fs = require("node:fs"),
   path = require("node:path");
 const files = [
   "discovery.mjs",
+  "favicon.ico",
   "works.html",
   "platform-works.js",
   "studio.html",

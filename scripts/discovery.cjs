@@ -5,7 +5,7 @@ const { site, series, brand, art, escapeText: esc, route, episodePath, episodeIn
 function buildDiscovery(dir) {
   const pages = [];
   const guide = ["# 蓝果短剧 BlueFruit", "",
-    "> 《万劫不灭道》第一季提供六集免费中文分镜样片。故事库中的其他作品是创作设定，并非可播放剧集。追剧和草稿默认保存在当前浏览器。", ""];
+    "> 《万劫不灭道》第一季提供六集免费中文动态漫。故事库中的其他作品是创作设定，并非可播放剧集。追剧和草稿默认保存在当前浏览器。", ""];
   const reader = ["# 蓝果短剧 · BlueFruit", "",
     "《万劫不灭道》第一季中英文文稿、故事设定及分镜模板。剧集含剧情结局，故事库中的设定尚未成片。",
     "The Undying Path · Season 1 transcripts, story concepts and shot lists. Contains spoilers. Library concepts are not playable episodes.", ""];
@@ -27,8 +27,11 @@ function buildDiscovery(dir) {
     const create = s => `/create.html?lang=${lang}&amp;story=${s.id}`;
     const libraryName = t("短剧故事库", "Story library");
     const name = series(lang);
-    const summary = t("真人短剧单季动辄消耗 $50,000+ 与 6 周档期，但是蓝果短剧 12 节点 GPU 集群把《万劫不灭道》6 集全季压至 8% 成本、7 天实测 27 项校验上线，现全集免费看并开放 12 套设定与 3 套竖屏分镜模板。",
-      "Traditional drama shoots cost $50,000+ and 6 weeks; however, BlueFruit's 12-node GPU pipeline cut The Undying Path (6 episodes) to 8% cost across 7 days and 27 verified checks—watch free with English transcripts and 12 editable storyboards.");
+    const summary = t("他们夺了他的至尊骨，却没料到他在剑渊睁开了重瞳。玄幻动态漫《万劫不灭道》全六集，中文旁白与字幕，免费连播。",
+      "Cast into the Sword Abyss, a betrayed swordsman awakens a second sight. Watch all six episodes of The Undying Path with Mandarin narration and English transcripts.");
+    const watchFirst = `<section class="watch-season"><h2>${t("蓝果在播 · 万劫不灭道","Now playing · The Undying Path")}</h2>
+      <a href="${href(episodePath(1))}"><img loading="lazy" src="/assets/season-1-1.jpg" alt="">
+      <span>${esc(episodes[0].title)}<br>${t("观看第一集 · 50 秒","Watch episode 1 · 50s")} →</span></a></section>`;
     guide.push(`## ${brand(lang)} · ${name}`, "", `- [${brand(lang)}](${site + home}): ${summary}`);
     reader.push(`## [${name}](${site + home})`, "", summary, "");
     const locale = en ? "en" : "zh-CN";
@@ -83,8 +86,8 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
         `${e.duration}${t(" 秒 · 中文旁白", "s · Chinese audio")} · ${e.resolution}`, "",
         e.synopsis, "", t("文稿", "Transcript"), "", e.transcript, "");
       page(info, `<article class="watch-main"><div class="watch-layout"><section>
-        <div class="watch-stage"><video controls playsinline preload="none" poster="${info.image}" src="/${esc(e.src)}" aria-label="${esc(e.title)}"></video></div>
-        <h1>${esc(info.schema.name)}</h1><p>${e.duration}${t(" 秒 · 免费中文分镜样片", "s · Free storyboard · Chinese audio")}</p>
+        <div class="watch-stage"><video controls playsinline preload="metadata" poster="${info.image}" src="/${esc(e.src)}" aria-label="${esc(e.title)}"></video></div>
+        <h1>${esc(info.schema.name)}</h1><p>${e.duration}${t(" 秒 · 免费中文动态漫", "s · Motion comic · Chinese audio")}</p>
         <p class="episode-synopsis">${esc(e.synopsis)}</p>
         <h2>${t("本集文稿", "Episode transcript")}</h2><div class="watch-notes"><p>${esc(e.transcript)}</p></div></section>
         <aside><h2>${t("选集","Episodes")}</h2>${episodeLinks}
@@ -106,7 +109,7 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
     page({ path: "/stories.html", title: libraryName + " | " + brand(lang), description: intro,
       schema: { "@type": "CollectionPage", name: libraryName, url: site + library, description: intro, inLanguage: locale, isPartOf: website,
         mainEntity: { "@type": "ItemList", itemListElement: items(stories.map(s => [s.t, s.shots ? href(templatePath(s)) : library + "#" + s.id])) } } },
-      `<section class="reading"><h1>${libraryName}</h1><p>${intro}</p>
+      `<section class="reading"><h1>${libraryName}</h1><p>${intro}</p>${watchFirst}
       ${stories.map(s => `<article id="${s.id}"><h2>${esc(s.t)}</h2><p>${esc(s.syn)}</p>
         <a class="text-button" href="${s.shots ? href(templatePath(s)) : create(s)}">${s.shots ? t("查看分镜", "View storyboard") : t("从这个设定开始创作", "Use this concept")} →</a></article>`).join("")}</section>`);
     for (const s of templates) {
@@ -124,7 +127,7 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
         <a class="button primary" href="${create(s)}">${t("编辑这套分镜","Edit storyboard")}</a>
         ${s.shots.map((x,i) => `<section><small>0${i+1}　/　${x.duration}${t(" 秒","s")}</small>
         <h2>${esc(x.title)}</h2><p>${esc(x.description)}</p><blockquote>${esc(x.narration)}</blockquote></section>`).join("")}
-        <p>${t("竖屏 9:16，共 10 秒。模板包含文字分镜，制作成片时需自行添加画面。","Vertical 9:16, 10 seconds. Add your own visuals to turn this shot list into a film.")}</p></article>`);
+        <p>${t("竖屏 9:16，共 10 秒。模板包含文字分镜，制作成片时需自行添加画面。","Vertical 9:16, 10 seconds. Add your own visuals to turn this shot list into a film.")}</p>${watchFirst}</article>`);
     }
     guide.push("");
   }
@@ -138,6 +141,12 @@ ${script ? `<script type="module" src="/${script}"></script>` : ""}
   write("llms.txt", guide.join("\n"));
   write("llms-full.txt", reader.join("\n"));
   write("sitemap.txt", pages.map(({ url }) => site + url).join("\n") + "\n");
+  // Keep the crawler entry point independent of video extension parsing.
+  const episodeUrls = pages.filter(({ info }) => info.schema["@type"] === "VideoObject");
+  write("episodes.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${episodeUrls.map(({ url, info }) => `  <url><loc>${site + url}</loc><lastmod>${info.schema.uploadDate.slice(0,10)}</lastmod></url>`).join("\n")}
+</urlset>\n`);
   const entries = pages.map(({ url, info }) => {
     const v = info.schema;
     const video = v["@type"] === "VideoObject" ? `

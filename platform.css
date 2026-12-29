@@ -871,7 +871,7 @@ body {
     align-items: end;
   }
   .screening-hero > img {
-    object-position: 61% 50%;
+    object-position: 84% 40%;
   }
   .screening-hero:after {
     background: linear-gradient(
@@ -1334,20 +1334,25 @@ html[lang="en"] body.money {
   line-height: 1.6;
   text-wrap: balance;
 }
-.episode-frame img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  transform: scale(1.65);
-  transform-origin: inherit;
+.episode-frame img { object-fit: cover; object-position: 50% 38%; }
+.episode-tile:nth-child(2) img { object-position: 50% 16%; }
+.episode-tile:nth-child(3) img { object-position: 50% 47%; }
+.episode-tile:nth-child(4) img { object-position: 50% 28%; }
+.episode-tile:nth-child(6) img { object-position: 50% 12%; }
+@media (prefers-reduced-motion: no-preference) {
+  .episode-tile:hover .episode-frame img { transform: scale(1.06); }
 }
-.episode-frame { transform-origin: 62% 50%; }
-.episode-tile:nth-child(2) .episode-frame { transform-origin: left top; }
-.episode-tile:nth-child(3) .episode-frame { transform-origin: right bottom; }
-.episode-tile:nth-child(4) .episode-frame { transform-origin: 32% 24%; }
-.episode-tile:nth-child(5) .episode-frame { transform-origin: right top; }
-.episode-tile:nth-child(6) .episode-frame { transform-origin: left bottom; }
-.episode-tile:hover .episode-frame img { transform: scale(1.72); }
+@media (max-width: 700px) {
+  .screening-hero { background: #090f19; padding-bottom: 25px; }
+  .screening-hero > img { height: 78%; object-position: 86% 40%; }
+  .screening-hero:after { background: linear-gradient(0deg,#090f19 22%,rgba(9,15,25,.68) 42%,transparent 70%); }
+  .screening-hero p { margin: 6px 0 16px; }
+}
+.watch-season { margin: 32px 0; border-block: 1px solid #8493ac40; padding: 22px 0; }
+.watch-season h2 { margin: 0 0 14px; font-size: 21px; }
+.watch-season a { display: inline-flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.watch-season img { width: 84px; height: 94px; object-fit: cover; object-position: center 35%; border-radius: 6px; }
+.watch-season a:hover { text-decoration: underline; }
 .watch-stage { position: relative; }
 .start-playback { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 @media (max-width: 700px) {
