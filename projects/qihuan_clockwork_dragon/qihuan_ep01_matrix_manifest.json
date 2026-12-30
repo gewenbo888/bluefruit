@@ -1,0 +1,39 @@
+{
+  "matrix_isolation": "BUSINESS_TECH_ONLY",
+  "forbidden_matrix": "BABY_SON_MATRIX",
+  "chrome_port": 9223,
+  "videoPath": "/Users/geir/Downloads/AI/bluefruit/output/BF_QIHUAN_EP01_CLOCKWORK_DRAGON.mp4",
+  "episode_id": "BF-QIHUAN-EP01-DRAGON",
+  "series": "天穹发条龙：浮空圣城",
+  "episode": 1,
+  "genre": "奇幻 (High Fantasy & Myth)",
+  "fullTitle": "【蓝果短剧·蒸汽奇幻】《天穹发条龙：浮空圣城》第1集：九万米浮空防线与超新星蓝焰",
+  "shortTitle": "天穹发条龙第1集",
+  "descText": "九万米浮空大陆边缘，青铜发条齿轮与巨龙肋骨咬合轰鸣！当天空圣城降下万千光刃，驯兽师扯断自身神经接驳线冲向主炮口！\n蓝果短剧 (BlueFruit) 奇幻系列第1集免费公映：https://bluefruit.psyverse.fun/\n商务合作 / 创作赞助：https://psyverse.fun/payment?src=bluefruit\n蓝果工程包 / 数字自贩机：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal\n\n#AI短剧 #蒸汽奇幻 #天穹发条龙 #蓝果短剧 #BlueFruit",
+  "pinnedComment": "🐉 《天穹发条龙：浮空圣城》第1集上线！观看全系列工程样片与免费双语创作台：https://bluefruit.psyverse.fun/ ｜ 商务直结：https://psyverse.fun/payment?src=bluefruit ｜ 获取工程包：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "tags": [
+    "AI短剧",
+    "蒸汽奇幻",
+    "天穹发条龙",
+    "蓝果短剧",
+    "BlueFruit"
+  ],
+  "target_accounts": {
+    "youtube_shorts": "wenbo ge",
+    "twitter_x": "@TrustlessX",
+    "tiktok": "@wenboge8",
+    "creator_chrome_9223": [
+      "bilibili",
+      "douyin",
+      "xiaohongshu",
+      "kuaishou",
+      "channels"
+    ]
+  },
+  "conversion_links": {
+    "payment_identity": "https://psyverse.fun/payment?src=bluefruit",
+    "pro_kit": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+    "pay_qr": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=qr#arsenal",
+    "pay_usdc": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=usdc#arsenal"
+  }
+}

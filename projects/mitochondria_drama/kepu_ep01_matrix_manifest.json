@@ -1,0 +1,40 @@
+{
+  "matrix_isolation": "BUSINESS_TECH_ONLY",
+  "forbidden_matrix": "BABY_SON_MATRIX",
+  "chrome_port": 9223,
+  "videoPath": "/Users/geir/Downloads/AI/bluefruit/output/BF_KEPU_EP01_MITOCHONDRIA.mp4",
+  "episode_id": "BF-KEPU-EP01-MITOCHONDRIA",
+  "series": "微观异种：线粒体二十亿年密约",
+  "episode": 1,
+  "genre": "科普 (Deep Science Explanatory)",
+  "fullTitle": "【蓝果短剧·硬核科普】《线粒体》第1集：寄宿体内的二十亿年远古异种与ATP死刑开关",
+  "shortTitle": "线粒体第1集",
+  "descText": "线粒体根本不是你进化的器官，而是二十亿年前被吞噬后活下来的独立外来生命！它掌控万亿级 ATP 能量货币，也握着细胞凋亡的自毁开关。\n蓝果短剧 (BlueFruit) 独立站全集与创作台：https://bluefruit.psyverse.fun/\n赞赏支持 / 商务直结：https://psyverse.fun/payment?src=bluefruit\nBlueFruit 工程包 / 数字自贩机：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "pinnedComment": "🧬 蓝果短剧 (BlueFruit) 五大题材全覆盖！看样片与免费创作台：https://bluefruit.psyverse.fun/ ｜ 商务直结：https://psyverse.fun/payment?src=bluefruit ｜ 获取工程包：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "tags": [
+    "AI短剧",
+    "硬核科普",
+    "线粒体",
+    "生物科学",
+    "蓝果短剧",
+    "BlueFruit"
+  ],
+  "target_accounts": {
+    "youtube_shorts": "wenbo ge",
+    "twitter_x": "@TrustlessX",
+    "tiktok": "@wenboge8",
+    "creator_chrome_9223": [
+      "bilibili",
+      "douyin",
+      "xiaohongshu",
+      "kuaishou",
+      "channels"
+    ]
+  },
+  "conversion_links": {
+    "payment_identity": "https://psyverse.fun/payment?src=bluefruit",
+    "pro_kit": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+    "pay_qr": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=qr#arsenal",
+    "pay_usdc": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=usdc#arsenal"
+  }
+}

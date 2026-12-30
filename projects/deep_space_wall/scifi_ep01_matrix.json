@@ -1,0 +1,39 @@
+{
+  "matrix_isolation": "BUSINESS_TECH_ONLY",
+  "forbidden_matrix": "BABY_SON_MATRIX",
+  "chrome_port": 9223,
+  "episode_id": "BF-SCIFI-EP01-DEEP-SPACE",
+  "series": "深空长城",
+  "episode": 1,
+  "genre": "科幻 (Hard Sci-Fi)",
+  "videoPath": "/Users/geir/Downloads/AI/bluefruit/output/BF_SCIFI_EP01_DEEP_SPACE.mp4",
+  "fullTitle": "【深空长城】第1集：柯伊伯裂隙｜AI硬核科幻短剧",
+  "shortTitle": "深空长城第1集",
+  "descText": "《深空长城》蓝果短剧硬核科幻第1集：柯伊伯裂隙\n太阳三秒内被戴森球网格锁死，地球内环二维坍缩，仅剩71名幸存者。\n官方全集与创作台：https://bluefruit.psyverse.fun/\n赞赏支持 / 商务直结：https://psyverse.fun/payment?src=bluefruit\nBlueFruit 工程包 / 数字自贩机：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal\n\n#AI短剧 #硬核科幻 #深空长城 #蓝果短剧 #戴森球",
+  "pinnedComment": "🚀 《深空长城》第1集上线！全系列工程样片与免费双语创作台：https://bluefruit.psyverse.fun/ ｜ 商务直结：https://psyverse.fun/payment?src=bluefruit ｜ 获取工程包：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "tags": [
+    "AI短剧",
+    "硬核科幻",
+    "深空长城",
+    "蓝果短剧",
+    "戴森球"
+  ],
+  "target_accounts": {
+    "youtube_shorts": "wenbo ge",
+    "twitter_x": "@TrustlessX",
+    "tiktok": "@wenboge8",
+    "creator_chrome_9223": [
+      "bilibili",
+      "douyin",
+      "xiaohongshu",
+      "kuaishou",
+      "channels"
+    ]
+  },
+  "conversion_links": {
+    "payment_identity": "https://psyverse.fun/payment?src=bluefruit",
+    "pro_kit": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+    "pay_qr": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=qr#arsenal",
+    "pay_usdc": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=usdc#arsenal"
+  }
+}

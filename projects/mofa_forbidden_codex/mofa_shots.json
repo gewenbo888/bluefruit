@@ -1,0 +1,82 @@
+[
+  {
+    "id": "shot_01",
+    "act": "00-09s 黄金开局 · 猩红六芒星",
+    "tagline": "核心冲突 · 圣光大教堂崩塌",
+    "text": "第七任教皇欺瞒世人三百年！十二根圣殿石柱在紫黑风暴中化为粉末，王都苍穹升起猩红六芒星法阵！",
+    "mode": "cathedral",
+    "accent": [
+      192,
+      132,
+      252
+    ],
+    "secondary": [
+      244,
+      63,
+      94
+    ],
+    "voice_duration": 10.512,
+    "duration": 10.962,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mofa_forbidden_codex/build/shot_01_voice.wav"
+  },
+  {
+    "id": "shot_02",
+    "act": "09-22s 圣光背叛 · 熔岩圣杯",
+    "tagline": "秩序崩解 · 十万冤魂觉醒",
+    "text": "所谓圣光之下，囚禁着十万名被献祭者的冤魂！骑士团铠甲在暗黑咒印下化为白灰，主教圣杯中流淌出滚烫熔岩！",
+    "mode": "chalice",
+    "accent": [
+      251,
+      146,
+      60
+    ],
+    "secondary": [
+      168,
+      85,
+      247
+    ],
+    "voice_duration": 11.664,
+    "duration": 12.114,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mofa_forbidden_codex/build/shot_02_voice.wav"
+  },
+  {
+    "id": "shot_03",
+    "act": "22-35s 情绪爆点 · 深渊真神",
+    "tagline": "面具脱落 · 暗夜双翼展开",
+    "text": "教皇面具轰然碎裂，暗夜恶魔的巨翼从圣母雕像后展开！既然你敢直视深渊，整座王都就一起陪葬吧！",
+    "mode": "wings",
+    "accent": [
+      244,
+      63,
+      94
+    ],
+    "secondary": [
+      250,
+      204,
+      21
+    ],
+    "voice_duration": 10.392,
+    "duration": 10.842,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mofa_forbidden_codex/build/shot_03_voice.wav"
+  },
+  {
+    "id": "shot_04",
+    "act": "35-48s 终极悬念 · 禁忌法典",
+    "tagline": "终页开启 · 蓝果短剧出品",
+    "text": "首席禁咒法师翻开禁忌法典最终页，全城魔力倒灌深渊！关注蓝果短剧主站，见证魔幻史诗第二集！",
+    "mode": "codex",
+    "accent": [
+      167,
+      139,
+      250
+    ],
+    "secondary": [
+      52,
+      211,
+      153
+    ],
+    "voice_duration": 9.864,
+    "duration": 10.314,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mofa_forbidden_codex/build/shot_04_voice.wav"
+  }
+]

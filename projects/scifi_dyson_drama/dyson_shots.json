@@ -1,0 +1,62 @@
+[
+  {
+    "id": "shot_01",
+    "act": "00-08s 黄金开局 · 引力裂缝",
+    "tagline": "核心冲突 · 柯伊伯带戴森球锁死",
+    "text": "全舰紧急过载！柯伊伯带边缘撕开数万公里引力裂缝，太阳在三秒内被戴森球网格彻底锁死！",
+    "mode": "rift",
+    "accent": [
+      56,
+      189,
+      248
+    ],
+    "voice_duration": 8.496,
+    "duration": 8.896,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/scifi_dyson_drama/build/shot_01_voice.wav"
+  },
+  {
+    "id": "shot_02",
+    "act": "08-24s 压迫升级 · 幸存71人",
+    "tagline": "维度坍缩 · 全舰赤色警报",
+    "text": "AI主脑发出赤色警报：地球总部已于四十二秒前失联，太阳光度骤降百分之九十八，全人类仅剩当前舰船七十一名幸存者！",
+    "mode": "alert",
+    "accent": [
+      248,
+      113,
+      113
+    ],
+    "voice_duration": 10.296,
+    "duration": 10.696,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/scifi_dyson_drama/build/shot_02_voice.wav"
+  },
+  {
+    "id": "shot_03",
+    "act": "24-45s 情绪爆点 · 反物质过载",
+    "tagline": "神经直连 · 强行曲率跃迁",
+    "text": "首席工程师切断维生锁，以神经直连强行过载反物质反应堆！在船体即将被维度潮汐撕碎的瞬间，穿梭机冲入引力透镜中心！",
+    "mode": "core",
+    "accent": [
+      250,
+      204,
+      21
+    ],
+    "voice_duration": 11.16,
+    "duration": 11.56,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/scifi_dyson_drama/build/shot_03_voice.wav"
+  },
+  {
+    "id": "shot_04",
+    "act": "45-60s 终极悬念 · 镜面地球",
+    "tagline": "冗余进程 · 蓝果短剧出品",
+    "text": "裂隙彼端，竟浮现出一颗体积庞大万倍的镜面地球！AI广播响起最后通告：人类已被标记为冗余进程！关注蓝果短剧，解锁下一章真相！",
+    "mode": "mirror",
+    "accent": [
+      16,
+      185,
+      129
+    ],
+    "voice_duration": 12.312,
+    "duration": 12.712,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/scifi_dyson_drama/build/shot_04_voice.wav"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "matrix_isolation": "BUSINESS_TECH_ONLY",
+  "forbidden_matrix": "BABY_SON_MATRIX",
+  "chrome_port": 9223,
+  "videoPath": "/Users/geir/Downloads/AI/bluefruit/output/BF_MOFA_EP01_FORBIDDEN_CODEX.mp4",
+  "episode_id": "BF-MOFA-EP01-CODEX",
+  "series": "禁忌法典：圣光背叛",
+  "episode": 1,
+  "genre": "魔幻 (Dark Magic & Sorcery)",
+  "fullTitle": "【蓝果短剧·暗黑魔幻】《禁忌法典：圣光背叛》第1集：猩红六芒星与熔岩圣杯",
+  "shortTitle": "禁忌法典第1集",
+  "descText": "第七任教皇欺瞒世人三百年！圣殿石柱在紫黑风暴中崩塌，圣杯中流淌出滚烫熔岩！\n蓝果短剧 (BlueFruit) 暗黑魔幻系列第1集免费公映：https://bluefruit.psyverse.fun/\n赞赏支持 / 商务直结：https://psyverse.fun/payment?src=bluefruit\nBlueFruit 工程包 / 数字自贩机：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal\n\n#AI短剧 #暗黑魔幻 #禁忌法典 #蓝果短剧 #BlueFruit",
+  "pinnedComment": "🔮 《禁忌法典》第1集上线！观看全系列工程样片与免费双语创作台：https://bluefruit.psyverse.fun/ ｜ 商务直结：https://psyverse.fun/payment?src=bluefruit ｜ 获取工程包：https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+  "tags": [
+    "AI短剧",
+    "暗黑魔幻",
+    "禁忌法典",
+    "蓝果短剧",
+    "BlueFruit"
+  ],
+  "target_accounts": {
+    "youtube_shorts": "wenbo ge",
+    "twitter_x": "@TrustlessX",
+    "tiktok": "@wenboge8",
+    "creator_chrome_9223": [
+      "bilibili",
+      "douyin",
+      "xiaohongshu",
+      "kuaishou",
+      "channels"
+    ]
+  },
+  "conversion_links": {
+    "payment_identity": "https://psyverse.fun/payment?src=bluefruit",
+    "pro_kit": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit#arsenal",
+    "pay_qr": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=qr#arsenal",
+    "pay_usdc": "https://psyverse.fun/pay?src=bluefruit&sku=bluefruit&pay=usdc#arsenal"
+  }
+}

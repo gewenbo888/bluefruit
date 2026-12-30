@@ -1,0 +1,4 @@
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/clip_0.mp4'
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/clip_1.mp4'
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/clip_2.mp4'
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/clip_3.mp4'

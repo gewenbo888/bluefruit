@@ -1,0 +1,4 @@
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_01.wav'
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_02.wav'
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_03.wav'
+file '/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_04.wav'

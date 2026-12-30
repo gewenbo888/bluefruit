@@ -1,0 +1,4 @@
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_01_voice.wav'
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_02_voice.wav'
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_03_voice.wav'
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_04_voice.wav'

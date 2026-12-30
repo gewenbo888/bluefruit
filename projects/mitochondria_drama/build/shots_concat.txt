@@ -1,0 +1,4 @@
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/conformed_shots/shot_01_final.mp4'
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/conformed_shots/shot_02_final.mp4'
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/conformed_shots/shot_03_final.mp4'
+file '/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/conformed_shots/shot_04_final.mp4'

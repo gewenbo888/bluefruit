@@ -1,0 +1,42 @@
+[
+  {
+    "id": "shot_01",
+    "act": "00-05s 黄金开局 · 远古入侵",
+    "tagline": "微观吞噬 · 生命逆转",
+    "hook": "你真的以为，你是身体唯一的统治者？",
+    "text": "你真的以为，你是自己身体唯一的统治者？二十亿年前，一场险些毁灭地球所有生命的微观吞噬，彻底改写了生命代码！",
+    "prompt": "Cinematic macro biology, extreme close-up of primordial archaea cell engulfing aerobic proteobacterium 2 billion years ago, violent cell membrane deformation, dark ocean hydrothermal vent, bioluminescent blue and gold energy burst, photorealistic, 8k documentary.",
+    "duration": 10.104,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_01_voice.wav"
+  },
+  {
+    "id": "shot_02",
+    "act": "05-18s 叙事升级 · 异种寄宿",
+    "tagline": "独立环状DNA · 母系遗咒",
+    "hook": "它根本不是你的器官，而是潜伏的远古异种！",
+    "text": "线粒体根本不是你进化的器官，而是一个被吞噬后活下来的独立外来生命！它拥有独立于细胞核的环状DNA，甚至只通过母亲的卵子血脉单向遗传——你的身体里，寄宿着一个二十亿年从未被驯服的远古异种！",
+    "prompt": "Cinematic 3D scientific visualization, glowing mitochondria organelle with intricate inner cristae folds, mysterious floating circular plasmid mtDNA double helix rotating, emitting pulsating cyan and violet light, dark microscopic laboratory, Unreal Engine 5 render.",
+    "duration": 16.464,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_02_voice.wav"
+  },
+  {
+    "id": "shot_03",
+    "act": "18-48s 情绪高潮 · 停战与死刑",
+    "tagline": "万亿ATP引擎 · 细胞凋亡死刑",
+    "hook": "万亿能量货币狂飙！掌控死刑开关！",
+    "text": "内共生停战协议生效！它为你制造万亿级 ATP 能量货币，点燃复杂多细胞生命的文明火种！但代价极其残酷：它掌控了你细胞凋亡的死刑开关！一旦线粒体外膜破裂释放细胞色素c，整座生命大厦将在数秒内启动自毁程序！",
+    "prompt": "Epic high speed macro cinematography, ATP synthase molecular motor spinning like a hyperdrive turbine, generating golden bursts of energy sparks, followed by fiery red reactive oxygen species shockwaves and apoptotic cytochrome c release, dark cinematic sci-fi bioluminescence, 8k.",
+    "duration": 19.368,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_03_voice.wav"
+  },
+  {
+    "id": "shot_04",
+    "act": "48-62s 绝望悬念 · 现实主权收银",
+    "tagline": "能量失控 · 逆龄真相",
+    "hook": "你究竟是宿主，还是被圈养的皮囊？",
+    "text": "现代前沿医学发现：人体所有衰老、神经退行与绝症的源头，都指向这台失控的发动机！它究竟是你的能量奴隶，还是真正圈养人类的微观神明？进入蓝果短剧，下一集解密：能量死刑与逆龄真相！",
+    "prompt": "Cinematic transition from microscopic mitochondrial energy network to glowing human neural synapses and aging silhouette, digital matrix holographic countdown, cybernetic sci-fi biology, dramatic volumetric lighting, Christopher Nolan cinematic grade.",
+    "duration": 16.632,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/mitochondria_drama/build/shot_04_voice.wav"
+  }
+]

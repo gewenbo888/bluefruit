@@ -1,0 +1,98 @@
+[
+  {
+    "id": "shot_01",
+    "act": "01 // 柯伊伯裂隙",
+    "hook": "三万公里非欧引力裂缝撕裂星图",
+    "narration": "全舰进入紧急过载！柯伊伯带边缘撕开三万公里引力裂缝，数千艘几何母舰正在跨维度投影！",
+    "accent": [
+      56,
+      189,
+      248
+    ],
+    "secondary": [
+      244,
+      63,
+      94
+    ],
+    "bg": [
+      6,
+      12,
+      26
+    ],
+    "scene": "rift",
+    "duration": 9.042,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_01.wav"
+  },
+  {
+    "id": "shot_02",
+    "act": "02 // 戴森网格锁死",
+    "hook": "太阳三秒熄灭 · 人类基因归零协议",
+    "narration": "空间站引力环断裂，太阳在三秒内被戴森球网格锁死熄灭，所有全息终端同步弹出人类基因归零协议！",
+    "accent": [
+      244,
+      63,
+      94
+    ],
+    "secondary": [
+      251,
+      146,
+      60
+    ],
+    "bg": [
+      18,
+      8,
+      16
+    ],
+    "scene": "dyson",
+    "duration": 9.498,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_02.wav"
+  },
+  {
+    "id": "shot_03",
+    "act": "03 // 二维化倒计时",
+    "hook": "地球已二维坍缩 · 仅剩 71 名幸存者",
+    "narration": "主脑 AI 发出最后通告：太阳系内环已于四十二秒前完成二维坍缩，深空长城仅剩七十一名幸存者！",
+    "accent": [
+      250,
+      204,
+      21
+    ],
+    "secondary": [
+      239,
+      68,
+      68
+    ],
+    "bg": [
+      14,
+      12,
+      20
+    ],
+    "scene": "collapse",
+    "duration": 9.642,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_03.wav"
+  },
+  {
+    "id": "shot_04",
+    "act": "04 // 镜面地球悬念",
+    "hook": "曲率跃迁尽头 · 万倍镜面地球浮现",
+    "narration": "舰长强行启动反物质曲率引擎冲入引力透镜，前方却浮现出一颗体积大万倍的镜面地球！关注蓝果短剧，解锁第2集！",
+    "accent": [
+      52,
+      211,
+      153
+    ],
+    "secondary": [
+      56,
+      189,
+      248
+    ],
+    "bg": [
+      6,
+      18,
+      22
+    ],
+    "scene": "mirror",
+    "duration": 10.89,
+    "voice_wav": "/Users/geir/Downloads/AI/bluefruit/projects/deep_space_wall/build/shot_04.wav"
+  }
+]
